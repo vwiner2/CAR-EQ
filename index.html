@@ -262,7 +262,7 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
         <span class="badge badge-save" id="saveBadge">💾 자동저장 대기</span>
       </div>
     </div>
-    <button class="btn-demo" id="btnSpecModal">📋 내 배선·XO 표</button>
+    <button type="button" class="btn-demo" id="btnSpecModal">📋 내 배선·XO 표</button>
   </div>
 
   <div class="guide-banner" id="specSummaryBox" style="display:none;">
@@ -290,20 +290,20 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
     </div>
 
     <div class="seg">
-      <button class="btn active" id="btnModeRaw">RAW 측정 모드 (권장)</button>
-      <button class="btn" id="btnModeCompat">Android USB 호환</button>
+      <button type="button" class="btn active" id="btnModeRaw">RAW 측정 모드 (권장)</button>
+      <button type="button" class="btn" id="btnModeCompat">Android USB 호환</button>
     </div>
 
     <label class="label">마이크 입력 장치 (Dayton iMM-6C USB-C / 외장 우선)</label>
     <div class="row-nowrap" style="margin-bottom:10px;">
       <select id="micSelect" style="flex:1;"><option value="">기본 마이크 (권한 허용 후 iMM-6C 선택)</option></select>
-      <button class="btn sm" id="btnRefreshMic" title="장치 새로고침">↻</button>
+      <button type="button" class="btn sm" id="btnRefreshMic" title="장치 새로고침">↻</button>
     </div>
 
     <div class="grid3" style="margin-bottom:10px;">
-      <button class="btn primary" id="btnMicToggle">🎙️ 마이크 시작</button>
-      <button class="btn" id="btnSimMic">🧪 테스트 신호</button>
-      <button class="btn" id="btnPinkGen">🔊 핑크노이즈</button>
+      <button type="button" class="btn primary" id="btnMicToggle">🎙️ 마이크 시작</button>
+      <button type="button" class="btn" id="btnSimMic">🧪 테스트 신호</button>
+      <button type="button" class="btn" id="btnPinkGen">🔊 핑크노이즈</button>
     </div>
 
     <div class="subbox">
@@ -345,13 +345,13 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
         📂 iMM-6C 보정 파일 불러오기 (.txt / .cal)
         <input type="file" id="calFileInput" accept=".txt,.cal,.frd,.csv,text/plain" style="display:none;">
       </label>
-      <button class="btn sm danger" id="btnCalClear">초기화</button>
+      <button type="button" class="btn sm danger" id="btnCalClear">초기화</button>
     </div>
 
     <div class="seg3">
-      <button class="btn sm active" id="btnCalMinus">-Cal (표준 보정)</button>
-      <button class="btn sm" id="btnCalPlus">+Cal (역보정)</button>
-      <button class="btn sm" id="btnCalOff">OFF (비적용)</button>
+      <button type="button" class="btn sm active" id="btnCalMinus">-Cal (표준 보정)</button>
+      <button type="button" class="btn sm" id="btnCalPlus">+Cal (역보정)</button>
+      <button type="button" class="btn sm" id="btnCalOff">OFF (비적용)</button>
     </div>
 
     <div class="diag-box" id="calInfo">Dayton Audio 홈페이지에서 시리얼 번호로 받은 iMM-6C 보정 파일(.txt)을 로드하세요. (표준은 -Cal 적용)</div>
@@ -372,8 +372,8 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
     </select>
 
     <div class="seg">
-      <button class="btn active" id="btnSlotSingle">개별 채널 / 전체 (Single)</button>
-      <button class="btn" id="btnSlotDual">크로스오버 위상 합산 (Dual)</button>
+      <button type="button" class="btn active" id="btnSlotSingle">개별 채널 / 전체 (Single)</button>
+      <button type="button" class="btn" id="btnSlotDual">크로스오버 위상 합산 (Dual)</button>
     </div>
 
     <div class="slot-grid cols3" id="slotGrid"></div>
@@ -389,7 +389,7 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
           <input type="number" id="inputLpf" min="25" max="20000" step="50" value="20000">
         </div>
         <div style="padding-top:18px;">
-          <button class="btn sm" id="btnApplyBand">대역 적용</button>
+          <button type="button" class="btn sm" id="btnApplyBand">대역 적용</button>
         </div>
       </div>
       <div class="hint" id="slotHint">FRONT ALL 측정 시 트위터(CH1~2) · 미드레인지(CH3~4) · 미드우퍼(CH5~6)의 1단계 채널 게인과 2단계 PEQ를 분리 산출합니다.</div>
@@ -406,8 +406,8 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
             <option value="0">수동 완료</option>
           </select>
         </div>
-        <button class="btn green" id="btnMmmStart" style="flex:1;height:40px;margin-top:16px;">▶ 평균 측정 (MMM)</button>
-        <button class="btn danger" id="btnMmmStop" style="height:40px;margin-top:16px;">■ 완료</button>
+        <button type="button" class="btn green" id="btnMmmStart" style="flex:1;height:40px;margin-top:16px;">▶ 평균 측정 (MMM)</button>
+        <button type="button" class="btn danger" id="btnMmmStop" style="height:40px;margin-top:16px;">■ 완료</button>
       </div>
 
       <div class="row" style="justify-content:space-between;margin-bottom:4px;">
@@ -420,17 +420,17 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
     </div>
 
     <div class="grid3" style="margin-bottom:8px;">
-      <button class="btn sm" id="btnSaveBefore">📌 Before 저장</button>
-      <button class="btn sm" id="btnSaveAfter">✨ After 저장</button>
-      <button class="btn sm danger" id="btnDelSlot">🗑 슬롯 삭제</button>
+      <button type="button" class="btn sm" id="btnSaveBefore">📌 Before 저장</button>
+      <button type="button" class="btn sm" id="btnSaveAfter">✨ After 저장</button>
+      <button type="button" class="btn sm danger" id="btnDelSlot">🗑 슬롯 삭제</button>
     </div>
     <div class="grid3">
-      <button class="btn sm" id="btnExportJson">💾 JSON 백업</button>
+      <button type="button" class="btn sm" id="btnExportJson">💾 JSON 백업</button>
       <label class="btn sm" style="cursor:pointer;">
         📥 JSON 복원
         <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none;">
       </label>
-      <button class="btn sm danger" id="btnResetAll">⚠ 전체 초기화</button>
+      <button type="button" class="btn sm danger" id="btnResetAll">⚠ 전체 초기화</button>
     </div>
   </section>
 
@@ -439,9 +439,9 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
     <div class="card-head">
       <div class="card-title"><span class="num-dot">4</span> 실시간 1/3옥타브 RTA &amp; 타겟</div>
       <div class="row" style="gap:5px;">
-        <button class="btn sm" id="btnRtaSmooth">스무딩: 보통</button>
-        <button class="btn sm" id="btnYLock">Y축: 자동</button>
-        <button class="btn sm" id="btnYScale">±18dB</button>
+        <button type="button" class="btn sm" id="btnRtaSmooth">스무딩: 보통</button>
+        <button type="button" class="btn sm" id="btnYLock">Y축: 자동</button>
+        <button type="button" class="btn sm" id="btnYScale">±18dB</button>
       </div>
     </div>
 
@@ -463,9 +463,9 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
         <span class="pill warn" id="warmthBadge">표준 밸런스</span>
       </div>
       <div class="seg3" style="margin-bottom:4px;">
-        <button class="btn sm" id="btnTiltLight">단단·깔끔하게 (-1.2)</button>
-        <button class="btn sm active" id="btnTiltStd">표준 밸런스 (권장)</button>
-        <button class="btn sm" id="btnTiltHeavy">중저역 두툼하게 (+1.2)</button>
+        <button type="button" class="btn sm" id="btnTiltLight">단단·깔끔하게 (-1.2)</button>
+        <button type="button" class="btn sm active" id="btnTiltStd">표준 밸런스 (권장)</button>
+        <button type="button" class="btn sm" id="btnTiltHeavy">중저역 두툼하게 (+1.2)</button>
       </div>
       <div class="hint" style="margin-top:2px;">서브우퍼가 없는 도어 미드우퍼(65~315Hz) 환경을 고려해 800Hz 중심으로 저역 양감과 고역 기울기를 조절합니다.</div>
     </div>
@@ -495,9 +495,9 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
       </div>
 
       <div class="seg3">
-        <button class="btn sm active" id="btnLimPunch">🥊 타격감·보컬(권장)</button>
-        <button class="btn sm" id="btnLimSafe">🛡 컷 위주(+0/-6)</button>
-        <button class="btn sm" id="btnLimFull">🔧 정밀 확장</button>
+        <button type="button" class="btn sm active" id="btnLimPunch">🥊 타격감·보컬(권장)</button>
+        <button type="button" class="btn sm" id="btnLimSafe">🛡 컷 위주(+0/-6)</button>
+        <button type="button" class="btn sm" id="btnLimFull">🔧 정밀 확장</button>
       </div>
 
       <div class="grid4" style="margin-bottom:8px;">
@@ -529,7 +529,6 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
       </div>
     </div>
 
-    <!-- STAGE 1: PUZU CHANNEL GAIN -->
     <div class="stage1-box" id="stage1Box">
       <div class="row" style="justify-content:space-between;">
         <strong style="font-size:13px;color:#bae6fd;">🎚 1단계: PUZU PZ-C31S 채널 게인 (먼저 적용)</strong>
@@ -561,8 +560,8 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
     <div class="makeup-banner" id="makeupBanner"></div>
 
     <div class="seg">
-      <button class="btn active" id="btnTabPeq">🎯 2단계: 채널별 스마트 PEQ</button>
-      <button class="btn" id="btnTabFine">🎚 30밴드 GEQ (PUZU 31밴드용)</button>
+      <button type="button" class="btn active" id="btnTabPeq">🎯 2단계: 채널별 스마트 PEQ</button>
+      <button type="button" class="btn" id="btnTabFine">🎚 30밴드 GEQ (PUZU 31밴드용)</button>
     </div>
 
     <div class="hint" style="margin-bottom:6px;margin-top:0;">
@@ -611,8 +610,8 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
     </div>
 
     <div class="grid2" style="margin-top:10px;">
-      <button class="btn primary" id="btnCopyReport">📋 PUZU PZ-C31S 세팅 리포트 복사</button>
-      <button class="btn" id="btnClearChecks">☑ 입력 체크 초기화</button>
+      <button type="button" class="btn primary" id="btnCopyReport">📋 PUZU PZ-C31S 세팅 리포트 복사</button>
+      <button type="button" class="btn" id="btnClearChecks">☑ 입력 체크 초기화</button>
     </div>
   </section>
 </div>
@@ -1070,7 +1069,227 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
     const aec = st.echoCancellation === false ? 'OFF' : (st.echoCancellation === true ? 'ON' : '?');
     const ns  = st.noiseSuppression === false ? 'OFF' : (st.noiseSuppression === true ? 'ON' : '?');
     const agc = st.autoGainControl  === false ? 'OFF' : (st.autoGainControl  === true ? 'ON' : '?');
-    let msg = `장치: ${lbl} | SR: ${sr}Hz \vert{} AEC:${aec} NS:${ns} AGC:${agc} | WakeLock:${wl}`; if(ns === 'ON' \vert{}\vert{} agc === 'ON' \vert{}\vert{} aec === 'ON' \vert{}\vert{} sr < 44100){ el.classList.add('err'); msg += '\\n⚠️ 왜곡 경고: OS 필터(NS/AGC/AEC) 또는 블루투스 통화모드(저샘플레이트)가 감지되었습니다! 블루투스를 끄고 RAW 모드로 재연결하세요.'; showErr('OS 필터 또는 블루투스 통화모드 감지 — 측정값 왜곡 주의'); } else clearErr(); el.textContent = msg; }  async function stopMic(){ isMicRunning = false; isSimRunning = false; if(simTimer){ clearInterval(simTimer); simTimer = null; } if(sourceNode){ try{ sourceNode.disconnect(); }catch(_){} sourceNode = null; } if(mediaStream){ mediaStream.getTracks().forEach(t => { try{ t.stop(); }catch(_){} }); mediaStream = null; } releaseWakeLock(); $('btnMicToggle').textContent = '🎙️ 마이크 시작'; $('btnMicToggle').classList.remove('danger'); $('btnMicToggle').classList.add('primary'); $('btnSimMic').classList.remove('active'); setPill('micStatusPill', '대기 중', ''); updateDiag(); }  function ensureAudioCtx(){ if(!audioCtx){ const AC = window.AudioContext \vert{}\vert{} window.webkitAudioContext; audioCtx = new AC({ sampleRate: 48000 }); } if(audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }  function applyAnalyserSmoothing(){ if(analyser) analyser.smoothingTimeConstant = SMOOTH_MODES[state.smoothIdx].analyserTc; }  async function startMic(){ if(!navigator.mediaDevices \vert{}\vert{} !navigator.mediaDevices.getUserMedia){ showErr('보안 출처(https:// 또는 http://localhost)에서 실행해야 마이크 권한을 사용할 수 있습니다.'); return; } await stopMic(); clearErr(); setPill('micStatusPill', '연결 중...', 'warn'); await new Promise(r => setTimeout(r, 150));  const devId = $('micSelect').value \vert{}\vert{} state.selectedDeviceId; const rawCore = { echoCancellation: false, noiseSuppression: false, autoGainControl: false }; const rawLegacy = Object.assign({}, rawCore, { googEchoCancellation: false, googNoiseSuppression: false, googAutoGainControl: false, googHighpassFilter: false }); const stages = []; if(state.micMode === 'raw'){ if(devId) stages.push({ audio: Object.assign({ deviceId: { exact: devId } }, rawLegacy) }); if(devId) stages.push({ audio: Object.assign({ deviceId: { ideal: devId } }, rawCore) }); stages.push({ audio: rawLegacy }, { audio: rawCore }, { audio: true }); } else { if(devId) stages.push({ audio: Object.assign({ deviceId: { ideal: devId } }, rawCore) }); stages.push({ audio: rawCore }, { audio: true }); }  let stream = null, lastErr = null; for(const cons of stages){ try{ stream = await navigator.mediaDevices.getUserMedia(cons); if(stream) break; } catch(e){ lastErr = e; } } if(!stream){ setPill('micStatusPill', '권한/장치 오류', 'err'); showErr('마이크 시작 실패: ' + (lastErr ? lastErr.message : '권한 거부됨')); return; }  mediaStream = stream; const ctx = ensureAudioCtx(); sourceNode = ctx.createMediaStreamSource(mediaStream); analyser = ctx.createAnalyser(); analyser.fftSize = 16384; applyAnalyserSmoothing(); sourceNode.connect(analyser);  binRanges = buildBinRanges(ctx.sampleRate, analyser.fftSize); freqData = new Float32Array(analyser.frequencyBinCount); timeData = new Float32Array(analyser.fftSize); displayLiveDb.fill(-110);  isMicRunning = true; await refreshMicDevices(); const trk = mediaStream.getAudioTracks()[0]; if(trk && trk.getSettings && trk.getSettings().deviceId){ $('micSelect').value = trk.getSettings().deviceId; state.selectedDeviceId = trk.getSettings().deviceId; }  $('btnMicToggle').textContent = '⏹ 마이크 정지'; $('btnMicToggle').classList.remove('primary'); $('btnMicToggle').classList.add('danger'); setPill('micStatusPill', 'iMM-6C 활성', 'ok'); requestWakeLock(); updateDiag(); showToast('iMM-6C 마이크 연결 완료'); }  function startSimMic(){ if(isSimRunning){ stopMic(); return; } stopMic().then(() => { isSimRunning = true; displayLiveDb.fill(-110); $('btnSimMic').classList.add('active'); setPill('micStatusPill', '테스트 신호', 'info'); updateDiag(); showToast('올란도 3-Way 테스트 신호 활성화');  const simRel = [ -18,-13,-8,-3,4.5,6.0,8.2,5.0,2.5,-1.5, 1.0,1.8,0.5,-1.5,-2.0,-1.0,0.0,-0.5,1.2,-1.8, 0.5,1.0,3.2,2.5,1.0,0.5,-1.0,-3.5,-6.0,-9.0 ]; simTimer = setInterval(() => { const slot = getActiveSlotDef(); const band = getSlotBand(slot.id); for(let i = 0; i < 30; i++){ const f = HELIX_30[i]; let base = -30 + simRel[i]; if(!slot.isAll){ if(f < band.hpf) base -= 24 * Math.log2(band.hpf / f); if(f > band.lpf) base -= 24 * Math.log2(f / band.lpf); } liveRawDb[i] = Math.max(-105, base + (Math.random() - 0.5) * 2.0); } lastRmsDb = -14.5 + (Math.random() - 0.5) * 0.8; lastPeakDb = -6.8 + (Math.random() - 0.5) * 1.2; }, 45); }); }  function togglePinkGen(){ if(isPinkRunning){ try{ if(pinkNode) pinkNode.disconnect(); if(pinkGain) pinkGain.disconnect(); }catch(_){} pinkNode = null; pinkGain = null; isPinkRunning = false; $('btnPinkGen').classList.remove('active'); $('btnPinkGen').textContent = '🔊 핑크노이즈'; return; } const ctx = ensureAudioCtx(); const len = ctx.sampleRate * 4; const buf = ctx.createBuffer(1, len, ctx.sampleRate); const ch = buf.getChannelData(0); let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0; for(let i = 0; i < len; i++){ const w = Math.random() * 2 - 1; b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.96900 * b2 + w * 0.1538520; b3 = 0.86650 * b3 + w * 0.3104856; b4 = 0.55000 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.0168980; ch[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.05; b6 = w * 0.115926; } pinkNode = ctx.createBufferSource(); pinkNode.buffer = buf; pinkNode.loop = true; pinkGain = ctx.createGain(); pinkGain.gain.value = 0.35; pinkNode.connect(pinkGain); pinkGain.connect(ctx.destination); pinkNode.start(); isPinkRunning = true; $('btnPinkGen').classList.add('active'); $('btnPinkGen').textContent = '🔇 노이즈 정지'; showToast('핑크노이즈 재생 중 (차량 헤드유닛 USB WAV 재생 권장)'); }  function sampleFrame(){ if(isMicRunning && analyser && freqData && timeData){ analyser.getFloatFrequencyData(freqData); analyser.getFloatTimeDomainData(timeData); let sumSq = 0, peak = 0; for(let i = 0; i < timeData.length; i++){ const v = timeData[i]; sumSq += v * v; const av = Math.abs(v); if(av > peak) peak = av; } const rms = Math.sqrt(sumSq / timeData.length); lastRmsDb = rms > 1e-7 ? 20 * Math.log10(rms) : -100; lastPeakDb = peak > 1e-7 ? 20 * Math.log10(peak) : -100;  for(let i = 0; i < 30; i++){ const bins = binRanges[i]; let pSum = 0; for(let j = 0; j < bins.length; j++){ const db = freqData[bins[j][0]]; if(isFinite(db) && db > -140) pSum += Math.pow(10, db / 10) * bins[j][1]; } liveRawDb[i] = pSum > 1e-16 ? 10 * Math.log10(pSum) : -110; } }  const alpha = SMOOTH_MODES[state.smoothIdx].emaAlpha; for(let i = 0; i < 30; i++){ if(displayLiveDb[i] <= -108 \vert{}\vert{} !isFinite(displayLiveDb[i])) displayLiveDb[i] = liveRawDb[i]; else displayLiveDb[i] = displayLiveDb[i] * (1 - alpha) + liveRawDb[i] * alpha; }  const dispRms = lastRmsDb + state.trimDb; const dispPeak = lastPeakDb + state.trimDb; const now = performance.now(); if(dispPeak > peakHoldDb \vert{}\vert{} now - peakHoldTs > 1200){ peakHoldDb = dispPeak; peakHoldTs = now; }  if(isMicRunning \vert{}\vert{} isSimRunning){ $('rmsVal').textContent = dispRms.toFixed(1) + ' dBFS'; $('peakVal').textContent = dispPeak.toFixed(1) + ' dBFS'; $('meterBar').style.width = Math.max(0, Math.min(100, ((dispRms + 60) / 60) * 100)) + '\%'; $('meterPeak').style.left = Math.max(0, Math.min(100, ((peakHoldDb + 60) / 60) * 100)) + '\%';  if(lastPeakDb >= -1.0) setPill('levelBadge', '과입력 클리핑!', 'err'); else if(dispRms >= -18 && dispRms <= -10) setPill('levelBadge', '적정 레벨 OK', 'ok'); else if(dispRms < -18 && dispRms > -42) setPill('levelBadge', '볼륨 소폭 올림 권장', 'warn'); else if(dispRms <= -42) setPill('levelBadge', '신호 약함 / 정숙', ''); else setPill('levelBadge', '입력 다소 높음', 'warn'); }  if(isMmmActive){ for(let i = 0; i < 30; i++) mmmPowerAcc[i] += Math.pow(10, liveRawDb[i] / 10); mmmFrames++; const elapsed = (now - mmmStartTime) / 1000; if(mmmDurationSec > 0){ $('mmmProg').style.width = Math.min(100, (elapsed / mmmDurationSec) * 100) + '\%'; $('mmmStatusText').textContent = `측정 중... ${elapsed.toFixed(1)}s / ${mmmDurationSec}s (${mmmFrames}프레임)`;
+    let msg = `장치: ${lbl} | SR: ${sr}Hz | AEC:${aec} NS:${ns} AGC:${agc} | WakeLock:${wl}`;
+    if(ns === 'ON' || agc === 'ON' || aec === 'ON' || sr < 44100){
+      el.classList.add('err');
+      msg += '\n⚠️ 왜곡 경고: OS 필터(NS/AGC/AEC) 또는 블루투스 통화모드(저샘플레이트)가 감지되었습니다! 블루투스를 끄고 RAW 모드로 재연결하세요.';
+      showErr('OS 필터 또는 블루투스 통화모드 감지 — 측정값 왜곡 주의');
+    } else clearErr();
+    el.textContent = msg;
+  }
+
+  async function stopMic(){
+    isMicRunning = false; isSimRunning = false;
+    if(simTimer){ clearInterval(simTimer); simTimer = null; }
+    if(sourceNode){ try{ sourceNode.disconnect(); }catch(_){} sourceNode = null; }
+    if(mediaStream){ mediaStream.getTracks().forEach(t => { try{ t.stop(); }catch(_){} }); mediaStream = null; }
+    releaseWakeLock();
+    $('btnMicToggle').textContent = '🎙️ 마이크 시작';
+    $('btnMicToggle').classList.remove('danger'); $('btnMicToggle').classList.add('primary');
+    $('btnSimMic').classList.remove('active');
+    setPill('micStatusPill', '대기 중', '');
+    updateDiag();
+  }
+
+  function ensureAudioCtx(){
+    if(!audioCtx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC({ sampleRate: 48000 });
+    }
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function applyAnalyserSmoothing(){
+    if(analyser) analyser.smoothingTimeConstant = SMOOTH_MODES[state.smoothIdx].analyserTc;
+  }
+
+  async function startMic(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      showErr('보안 출처(https:// 또는 http://localhost)에서 실행해야 마이크 권한을 사용할 수 있습니다.');
+      return;
+    }
+    await stopMic(); clearErr();
+    setPill('micStatusPill', '연결 중...', 'warn');
+    await new Promise(r => setTimeout(r, 150));
+
+    const devId = $('micSelect').value || state.selectedDeviceId;
+    const rawCore = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+    const rawLegacy = Object.assign({}, rawCore, {
+      googEchoCancellation: false, googNoiseSuppression: false, googAutoGainControl: false, googHighpassFilter: false
+    });
+    const stages = [];
+    if(state.micMode === 'raw'){
+      if(devId) stages.push({ audio: Object.assign({ deviceId: { exact: devId } }, rawLegacy) });
+      if(devId) stages.push({ audio: Object.assign({ deviceId: { ideal: devId } }, rawCore) });
+      stages.push({ audio: rawLegacy }, { audio: rawCore }, { audio: true });
+    } else {
+      if(devId) stages.push({ audio: Object.assign({ deviceId: { ideal: devId } }, rawCore) });
+      stages.push({ audio: rawCore }, { audio: true });
+    }
+
+    let stream = null, lastErr = null;
+    for(const cons of stages){
+      try{ stream = await navigator.mediaDevices.getUserMedia(cons); if(stream) break; }
+      catch(e){ lastErr = e; }
+    }
+    if(!stream){
+      setPill('micStatusPill', '권한/장치 오류', 'err');
+      showErr('마이크 시작 실패: ' + (lastErr ? lastErr.message : '권한 거부됨'));
+      return;
+    }
+
+    mediaStream = stream;
+    const ctx = ensureAudioCtx();
+    sourceNode = ctx.createMediaStreamSource(mediaStream);
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 16384;
+    applyAnalyserSmoothing();
+    sourceNode.connect(analyser);
+
+    binRanges = buildBinRanges(ctx.sampleRate, analyser.fftSize);
+    freqData = new Float32Array(analyser.frequencyBinCount);
+    timeData = new Float32Array(analyser.fftSize);
+    displayLiveDb.fill(-110);
+
+    isMicRunning = true;
+    await refreshMicDevices();
+    const trk = mediaStream.getAudioTracks()[0];
+    if(trk && trk.getSettings && trk.getSettings().deviceId){
+      $('micSelect').value = trk.getSettings().deviceId;
+      state.selectedDeviceId = trk.getSettings().deviceId;
+    }
+
+    $('btnMicToggle').textContent = '⏹ 마이크 정지';
+    $('btnMicToggle').classList.remove('primary'); $('btnMicToggle').classList.add('danger');
+    setPill('micStatusPill', 'iMM-6C 활성', 'ok');
+    requestWakeLock(); updateDiag();
+    showToast('iMM-6C 마이크 연결 완료');
+  }
+
+  function startSimMic(){
+    if(isSimRunning){ stopMic(); return; }
+    stopMic().then(() => {
+      isSimRunning = true;
+      displayLiveDb.fill(-110);
+      $('btnSimMic').classList.add('active');
+      setPill('micStatusPill', '테스트 신호', 'info');
+      updateDiag();
+      showToast('올란도 3-Way 테스트 신호 활성화');
+
+      const simRel = [
+        -18,-13,-8,-3,4.5,6.0,8.2,5.0,2.5,-1.5,
+        1.0,1.8,0.5,-1.5,-2.0,-1.0,0.0,-0.5,1.2,-1.8,
+        0.5,1.0,3.2,2.5,1.0,0.5,-1.0,-3.5,-6.0,-9.0
+      ];
+      simTimer = setInterval(() => {
+        const slot = getActiveSlotDef();
+        const band = getSlotBand(slot.id);
+        for(let i = 0; i < 30; i++){
+          const f = HELIX_30[i];
+          let base = -30 + simRel[i];
+          if(!slot.isAll){
+            if(f < band.hpf) base -= 24 * Math.log2(band.hpf / f);
+            if(f > band.lpf) base -= 24 * Math.log2(f / band.lpf);
+          }
+          liveRawDb[i] = Math.max(-105, base + (Math.random() - 0.5) * 2.0);
+        }
+        lastRmsDb = -14.5 + (Math.random() - 0.5) * 0.8;
+        lastPeakDb = -6.8 + (Math.random() - 0.5) * 1.2;
+      }, 45);
+    });
+  }
+
+  function togglePinkGen(){
+    if(isPinkRunning){
+      try{ if(pinkNode) pinkNode.disconnect(); if(pinkGain) pinkGain.disconnect(); }catch(_){}
+      pinkNode = null; pinkGain = null; isPinkRunning = false;
+      $('btnPinkGen').classList.remove('active'); $('btnPinkGen').textContent = '🔊 핑크노이즈';
+      return;
+    }
+    const ctx = ensureAudioCtx();
+    const len = ctx.sampleRate * 4;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for(let i = 0; i < len; i++){
+      const w = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + w * 0.0555179;
+      b1 = 0.99332 * b1 + w * 0.0750759;
+      b2 = 0.96900 * b2 + w * 0.1538520;
+      b3 = 0.86650 * b3 + w * 0.3104856;
+      b4 = 0.55000 * b4 + w * 0.5329522;
+      b5 = -0.7616 * b5 - w * 0.0168980;
+      ch[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.05;
+      b6 = w * 0.115926;
+    }
+    pinkNode = ctx.createBufferSource();
+    pinkNode.buffer = buf; pinkNode.loop = true;
+    pinkGain = ctx.createGain(); pinkGain.gain.value = 0.35;
+    pinkNode.connect(pinkGain); pinkGain.connect(ctx.destination);
+    pinkNode.start();
+    isPinkRunning = true;
+    $('btnPinkGen').classList.add('active'); $('btnPinkGen').textContent = '🔇 노이즈 정지';
+    showToast('핑크노이즈 재생 중 (차량 헤드유닛 USB WAV 재생 권장)');
+  }
+
+  function sampleFrame(){
+    if(isMicRunning && analyser && freqData && timeData){
+      analyser.getFloatFrequencyData(freqData);
+      analyser.getFloatTimeDomainData(timeData);
+      let sumSq = 0, peak = 0;
+      for(let i = 0; i < timeData.length; i++){
+        const v = timeData[i];
+        sumSq += v * v;
+        const av = Math.abs(v);
+        if(av > peak) peak = av;
+      }
+      const rms = Math.sqrt(sumSq / timeData.length);
+      lastRmsDb = rms > 1e-7 ? 20 * Math.log10(rms) : -100;
+      lastPeakDb = peak > 1e-7 ? 20 * Math.log10(peak) : -100;
+
+      for(let i = 0; i < 30; i++){
+        const bins = binRanges[i];
+        let pSum = 0;
+        for(let j = 0; j < bins.length; j++){
+          const db = freqData[bins[j][0]];
+          if(isFinite(db) && db > -140) pSum += Math.pow(10, db / 10) * bins[j][1];
+        }
+        liveRawDb[i] = pSum > 1e-16 ? 10 * Math.log10(pSum) : -110;
+      }
+    }
+
+    const alpha = SMOOTH_MODES[state.smoothIdx].emaAlpha;
+    for(let i = 0; i < 30; i++){
+      if(displayLiveDb[i] <= -108 || !isFinite(displayLiveDb[i])) displayLiveDb[i] = liveRawDb[i];
+      else displayLiveDb[i] = displayLiveDb[i] * (1 - alpha) + liveRawDb[i] * alpha;
+    }
+
+    const dispRms = lastRmsDb + state.trimDb;
+    const dispPeak = lastPeakDb + state.trimDb;
+    const now = performance.now();
+    if(dispPeak > peakHoldDb || now - peakHoldTs > 1200){ peakHoldDb = dispPeak; peakHoldTs = now; }
+
+    if(isMicRunning || isSimRunning){
+      $('rmsVal').textContent = dispRms.toFixed(1) + ' dBFS';
+      $('peakVal').textContent = dispPeak.toFixed(1) + ' dBFS';
+      $('meterBar').style.width = Math.max(0, Math.min(100, ((dispRms + 60) / 60) * 100)) + '%';
+      $('meterPeak').style.left = Math.max(0, Math.min(100, ((peakHoldDb + 60) / 60) * 100)) + '%';
+
+      if(lastPeakDb >= -1.0) setPill('levelBadge', '과입력 클리핑!', 'err');
+      else if(dispRms >= -18 && dispRms <= -10) setPill('levelBadge', '적정 레벨 OK', 'ok');
+      else if(dispRms < -18 && dispRms > -42) setPill('levelBadge', '볼륨 소폭 올림 권장', 'warn');
+      else if(dispRms <= -42) setPill('levelBadge', '신호 약함 / 정숙', '');
+      else setPill('levelBadge', '입력 다소 높음', 'warn');
+    }
+
+    if(isMmmActive){
+      for(let i = 0; i < 30; i++) mmmPowerAcc[i] += Math.pow(10, liveRawDb[i] / 10);
+      mmmFrames++;
+      const elapsed = (now - mmmStartTime) / 1000;
+      if(mmmDurationSec > 0){
+        $('mmmProg').style.width = Math.min(100, (elapsed / mmmDurationSec) * 100) + '%';
+        $('mmmStatusText').textContent = `측정 중... ${elapsed.toFixed(1)}s / ${mmmDurationSec}s (${mmmFrames}프레임)`;
         if(elapsed >= mmmDurationSec) finishMmm();
       } else {
         $('mmmProg').style.width = '100%';
@@ -1094,7 +1313,10 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
     };
     if(useCd){
       let sec = 3;
-      $('mmmStatusText').textContent = `⏳ ${sec}초 후 MMM 측정 시작...`; mmmCountdownTimer = setInterval(() => { sec--; if(sec > 0) $('mmmStatusText').textContent = `⏳ ${sec}초 후 MMM 측정 시작...`;
+      $('mmmStatusText').textContent = `⏳ ${sec}초 후 MMM 측정 시작...`;
+      mmmCountdownTimer = setInterval(() => {
+        sec--;
+        if(sec > 0) $('mmmStatusText').textContent = `⏳ ${sec}초 후 MMM 측정 시작...`;
         else { clearInterval(mmmCountdownTimer); mmmCountdownTimer = null; begin(); }
       }, 1000);
     } else begin();
@@ -1112,7 +1334,278 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
       avg[i] = p > 1e-16 ? 10 * Math.log10(p) : -110;
     }
     state.measurements[state.activeSlotId] = avg;
-    $('mmmStatusText').textContent = `✅ 완료 (${mmmFrames}프레임 · 원본 파워 저장)`; $('mmmProg').style.width = '100\%'; renderSlotGrid(); recomputeAll(); saveState(); showToast(getActiveSlotDef().label + ' MMM 측정 저장 완료'); }  function peakingMagDb(freq, f0, gainDb, Q, fs){ if(Math.abs(gainDb) < 1e-4) return 0; const A = Math.pow(10, gainDb / 40); const w0 = (2 * Math.PI * f0) / fs; const cosW0 = Math.cos(w0), alpha = Math.sin(w0) / (2 * Q); const b0 = 1 + alpha * A, b1 = -2 * cosW0, b2 = 1 - alpha * A; const a0 = 1 + alpha / A, a1 = -2 * cosW0, a2 = 1 - alpha / A; const w = (2 * Math.PI * freq) / fs; const c1 = Math.cos(w), s1 = -Math.sin(w), c2 = Math.cos(2 * w), s2 = -Math.sin(2 * w); const nr = b0 + b1 * c1 + b2 * c2, ni = b1 * s1 + b2 * s2; const dr = a0 + a1 * c1 + a2 * c2, di = a1 * s1 + a2 * s2; return 20 * Math.log10(Math.max(Math.sqrt((nr*nr + ni*ni) / (dr*dr + di*di)), 1e-8)); }  function percentile(sortedArr, p){ if(!sortedArr.length) return 0; const pos = (sortedArr.length - 1) * p; const lo = Math.floor(pos), hi = Math.ceil(pos); return lo === hi ? sortedArr[lo] : sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * (pos - lo); }  function getEffectiveTargetVals(){ const tObj = TARGETS.find(t => t.id === state.targetId) \vert{}\vert{} TARGETS[0]; if(tObj.id === 'T3' \vert{}\vert{} state.warmthTilt === 'std') return tObj.vals.slice(); const sign = state.warmthTilt === 'heavy' ? 1 : -1; return tObj.vals.map((v, i) => { const logDist = Math.log10(HELIX_30[i] / 800); const delta = logDist < 0 ? Math.min(1.3, Math.max(0, -logDist * 1.8)) : Math.max(-1.1, Math.min(0, -logDist * 1.1)); return v + sign * delta; }); }  function solveEqForSlot(slotId){ const raw = state.measurements[slotId]; if(!raw) return null; const meas = applyCalToBands(raw); const preset = PRESETS[state.presetKey]; const slotDef = getActiveSlotDef(); const band = getSlotBand(slotId); const target = getEffectiveTargetVals();  const activeIdx = []; for(let i = 0; i < 30; i++){ if(HELIX_30[i] >= band.hpf * 0.94 && HELIX_30[i] <= band.lpf * 1.06) activeIdx.push(i); } if(activeIdx.length === 0) return null;  let alignIdx = activeIdx.filter(i => HELIX_30[i] >= 315 && HELIX_30[i] <= 3500); if(alignIdx.length < 3) alignIdx = activeIdx.slice(); const diffs = alignIdx.map(i => meas[i] - target[i]).sort((a,b) => a - b); const levelOffset = percentile(diffs, 0.60); const targetShifted = target.map(v => v + levelOffset);  const subsonicHz = Math.max(preset.subsonicHz \vert{}\vert{} 63, band.hpf); const guardFlags = new Array(30).fill(''); for(let i = 0; i < 30; i++){ const f = HELIX_30[i]; if(f < subsonicHz * 0.96) guardFlags[i] = '우퍼보호(<63Hz)'; else if(f >= 12500 && (targetShifted[i] - meas[i]) > 3.0) guardFlags[i] = '초고역보호'; }  const chLevels = { WF: 0, MID: 0, TW: 0 }; const workMeas = meas.slice(); const applyStage1 = state.useStage1 && !!slotDef.isAll; if(applyStage1){ const wfIdx = activeIdx.filter(i => HELIX_30[i] >= subsonicHz && HELIX_30[i] <= preset.xoWfMid && !guardFlags[i]); const twIdx = activeIdx.filter(i => HELIX_30[i] >= preset.xoMidTw && HELIX_30[i] <= 10000 && !guardFlags[i]); if(wfIdx.length){ const errs = wfIdx.map(i => targetShifted[i] - workMeas[i]).sort((a,b) => a - b); const wfErr = percentile(errs, 0.5); if(Math.abs(wfErr) >= 1.25){ const g = Math.round(Math.max(-4.0, Math.min(3.0, wfErr * 0.65)) * 4) / 4; chLevels.WF = g; for(let i = 0; i < 30; i++){ workMeas[i] += g / (1 + Math.pow(HELIX_30[i] / preset.xoWfMid, 4)); } } } if(twIdx.length){ const errs = twIdx.map(i => targetShifted[i] - workMeas[i]).sort((a,b) => a - b); const twErr = percentile(errs, 0.5); if(Math.abs(twErr) >= 1.25){ const g = Math.round(Math.max(-4.0, Math.min(2.0, twErr * 0.68)) * 4) / 4; chLevels.TW = g; for(let i = 0; i < 30; i++){ workMeas[i] += g / (1 + Math.pow(preset.xoMidTw / HELIX_30[i], 4)); } } } }  const { maxBoost, maxCut, deadband, dipGuard } = state.limits; const initErrAfterLvl = targetShifted.map((t, i) => t - workMeas[i]); const dipFlag = new Array(30).fill(false); const bandMinCut = new Array(30).fill(maxCut); const bandMaxBoost = new Array(30).fill(maxBoost); const punchProtected = new Array(30).fill(false);  for(let i = 0; i < 30; i++){ const f = HELIX_30[i]; if(f >= 12500) bandMaxBoost[i] = 0.0; if(state.punchGuard){ if(f >= 63 && f <= 160){ bandMinCut[i] = Math.max(maxCut, -2.5); punchProtected[i] = true; } else if(f >= 200 && f <= 315){ bandMinCut[i] = Math.max(maxCut, -3.0); punchProtected[i] = true; } } if(activeIdx.includes(i)){ if(guardFlags[i]){ dipFlag[i] = true; continue; } const lE = i > 0 ? initErrAfterLvl[i-1] : initErrAfterLvl[i]; const rE = i < 29 ? initErrAfterLvl[i+1] : initErrAfterLvl[i]; if(f <= 500 && ((initErrAfterLvl[i] > 2.0 && lE < -1.0 && rE < -1.0) \vert{}\vert{} (initErrAfterLvl[i] > 2.5 && (initErrAfterLvl[i] - 0.5*(lE + rE)) > 3.0))){ dipFlag[i] = true; guardFlags[i] = 'SBIR딥'; } else if(initErrAfterLvl[i] > dipGuard + 1.5){ dipFlag[i] = true; } } }  const weights = new Array(30).fill(0); let wSum = 0; activeIdx.forEach(i => { if(dipFlag[i] \vert{}\vert{} guardFlags[i]) weights[i] = 0; else { const f = HELIX_30[i]; weights[i] = (f >= 400 && f <= 3150) ? 1.30 : ((f >= 63 && f <= 315) ? 1.15 : 1.0); wSum += weights[i]; } }); if(wSum === 0){ activeIdx.forEach(i => { weights[i] = 1; }); wSum = activeIdx.length; }  function calcWeightedRmse(errArr){ let sq = 0; for(let i = 0; i < 30; i++) if(weights[i] > 0) sq += weights[i] * errArr[i] * errArr[i]; return Math.sqrt(sq / wSum); }  const rmseRaw = calcWeightedRmse(targetShifted.map((t, i) => t - meas[i])); const rmseAfterLvl = calcWeightedRmse(initErrAfterLvl);  const qCandidates = [1.2, 1.5, 2.0, 2.5, 3.5]; const maxFilters = state.maxPeqCount \vert{}\vert{} 6; const peqFilters = []; const usedIdx = new Set(); let peqPred = workMeas.slice();  for(let s = 0; s < maxFilters; s++){ const curErr = targetShifted.map((t, i) => t - peqPred[i]); const baseCost = calcWeightedRmse(curErr); if(baseCost < 0.80) break;  let bestCand = null; let bestScore = baseCost - 0.07;  for(let k = 0; k < activeIdx.length; k++){ const idx = activeIdx[k]; if(dipFlag[idx] \vert{}\vert{} guardFlags[idx] \vert{}\vert{} usedIdx.has(idx)) continue; if(Math.abs(curErr[idx]) < 1.25) continue; if(peqFilters.some(flt => Math.abs(idx - flt.idx) <= 1)) continue;  const sign = curErr[idx] > 0 ? 1 : -1; const f0 = HELIX_30[idx]; for(let qi = 0; qi < qCandidates.length; qi++){ const q = qCandidates[qi]; let num = 0, den = 0; for(let j = 0; j < 30; j++){ if(weights[j] <= 0) continue; const u = peakingMagDb(HELIX_30[j], f0, sign, q, 48000); num += weights[j] * curErr[j] * u; den += weights[j] * u * u; } if(den < 1e-6) continue; const gOpt = sign * (num / den); const gQ = Math.round(Math.max(bandMinCut[idx], Math.min(bandMaxBoost[idx], gOpt)) * 4) / 4; if(Math.abs(gQ) < 0.75) continue;  const newErr = curErr.map((e, j) => e - peakingMagDb(HELIX_30[j], f0, gQ, q, 48000)); const score = calcWeightedRmse(newErr) + (q >= 3.5 ? 0.03 : 0); if(score < bestScore){ bestScore = score; bestCand = { idx, freq: f0, q, gain: gQ, punchCapped: punchProtected[idx] && gOpt < bandMinCut[idx] - 0.25 }; } } } if(!bestCand) break; peqFilters.push(bestCand); usedIdx.add(bestCand.idx); for(let j = 0; j < 30; j++){ peqPred[j] += peakingMagDb(HELIX_30[j], bestCand.freq, bestCand.gain, bestCand.q, 48000); } }  for(let pass = 0; pass < 2; pass++){ for(let fi = 0; fi < peqFilters.length; fi++){ const flt = peqFilters[fi]; const predWo = peqPred.map((v, j) => v - peakingMagDb(HELIX_30[j], flt.freq, flt.gain, flt.q, 48000)); const errWo = targetShifted.map((t, j) => t - predWo[j]); let bestG = flt.gain; let bestC = calcWeightedRmse(targetShifted.map((t, j) => t - peqPred[j])); for(let gTry = bandMinCut[flt.idx]; gTry <= bandMaxBoost[flt.idx] + 0.001; gTry += 0.25){ const gR = Math.round(gTry * 4) / 4; if(Math.abs(gR) < 0.5) continue; const c = calcWeightedRmse(errWo.map((e, j) => e - peakingMagDb(HELIX_30[j], flt.freq, gR, flt.q, 48000))); if(c < bestC - 1e-4){ bestC = c; bestG = gR; } } flt.gain = bestG; for(let j = 0; j < 30; j++){ peqPred[j] = predWo[j] + peakingMagDb(HELIX_30[j], flt.freq, bestG, flt.q, 48000); } } } peqFilters.sort((a,b) => a.freq - b.freq);  const rmseAfterPeq = calcWeightedRmse(targetShifted.map((t, i) => t - peqPred[i])); let peqEDiff = 0, peqCnt = 0; activeIdx.forEach(i => { if(!guardFlags[i]){ peqEDiff += (peqPred[i] - workMeas[i]); peqCnt++; } }); const peqMakeupDb = peqCnt ? Math.round((-(peqEDiff / peqCnt)) * 4) / 4 : 0;  const fineGains = new Array(30).fill(0); const limFlag = new Array(30).fill(false); const resWork = initErrAfterLvl.slice(); const fineDead = Math.max(deadband, 1.0); for(let iter = 0; iter < 85; iter++){ let bestI = -1, bestAbs = fineDead; for(let k = 0; k < activeIdx.length; k++){ const i = activeIdx[k]; if(dipFlag[i] \vert{}\vert{} guardFlags[i]) continue; const e = resWork[i]; if(e > 0 && fineGains[i] >= bandMaxBoost[i]) continue; if(e < 0 && fineGains[i] <= bandMinCut[i]) continue; if(Math.abs(e) > bestAbs){ bestAbs = Math.abs(e); bestI = i; } } if(bestI < 0) break; const step = Math.max(-2.5, Math.min(2.5, resWork[bestI] * 0.6)); const nextG = Math.round(Math.max(bandMinCut[bestI], Math.min(bandMaxBoost[bestI], fineGains[bestI] + step)) * 4) / 4; const delta = nextG - fineGains[bestI]; if(Math.abs(delta) < 0.25) break; fineGains[bestI] = nextG; if((nextG >= bandMaxBoost[bestI] && bandMaxBoost[bestI] > 0 && resWork[bestI] > 0.5) \vert{}\vert{} (nextG <= bandMinCut[bestI] && resWork[bestI] < -0.5)) limFlag[bestI] = true; for(let j = 0; j < 30; j++) resWork[j] -= peakingMagDb(HELIX_30[j], HELIX_30[bestI], delta, 4.3, 48000); } const finePred = workMeas.map((m, i) => { let s = 0; for(let j = 0; j < 30; j++) if(Math.abs(fineGains[j]) >= 0.25) s += peakingMagDb(HELIX_30[i], HELIX_30[j], fineGains[j], 4.3, 48000); return m + s; }); const rmseAfterFine = calcWeightedRmse(targetShifted.map((t, i) => t - finePred[i])); const guardCount = guardFlags.filter(Boolean).length;  return { slotId, meas, workMeas, targetShifted, activeIdx, dipFlag, limFlag, guardFlags, guardCount, punchProtected, levelOffset, applyStage1, chLevels, rmseRaw, rmseAfterLvl, peqFilters, peqPred, rmseAfterPeq, peqMakeupDb, fineGains, finePred, rmseAfterFine }; }  function evaluateDualPhase(slotDef){ const box = $('phaseBox'); if(!box) return; if(state.slotMode !== 'dual' \vert{}\vert{} !slotDef \vert{}\vert{} !slotDef.xoHz){ box.classList.remove('show'); return; } box.classList.add('show'); const dualRaw = state.measurements[slotDef.id]; if(!dualRaw){ box.innerHTML = `<strong>⚡ 크로스오버 위상 체크 (${fmtFreq(slotDef.xoHz)} Hz ±1/3옥타브)</strong><br><span style="color:var(--muted);">${slotDef.label} 동시 MMM 측정 시 위상 합산·상쇄를 자동 판정합니다.</span>`;
+    $('mmmStatusText').textContent = `✅ 완료 (${mmmFrames}프레임 · 원본 파워 저장)`;
+    $('mmmProg').style.width = '100%';
+    renderSlotGrid(); recomputeAll(); saveState();
+    showToast(getActiveSlotDef().label + ' MMM 측정 저장 완료');
+  }
+
+  function peakingMagDb(freq, f0, gainDb, Q, fs){
+    if(Math.abs(gainDb) < 1e-4) return 0;
+    const A = Math.pow(10, gainDb / 40);
+    const w0 = (2 * Math.PI * f0) / fs;
+    const cosW0 = Math.cos(w0), alpha = Math.sin(w0) / (2 * Q);
+    const b0 = 1 + alpha * A, b1 = -2 * cosW0, b2 = 1 - alpha * A;
+    const a0 = 1 + alpha / A, a1 = -2 * cosW0, a2 = 1 - alpha / A;
+    const w = (2 * Math.PI * freq) / fs;
+    const c1 = Math.cos(w), s1 = -Math.sin(w), c2 = Math.cos(2 * w), s2 = -Math.sin(2 * w);
+    const nr = b0 + b1 * c1 + b2 * c2, ni = b1 * s1 + b2 * s2;
+    const dr = a0 + a1 * c1 + a2 * c2, di = a1 * s1 + a2 * s2;
+    return 20 * Math.log10(Math.max(Math.sqrt((nr*nr + ni*ni) / (dr*dr + di*di)), 1e-8));
+  }
+
+  function percentile(sortedArr, p){
+    if(!sortedArr.length) return 0;
+    const pos = (sortedArr.length - 1) * p;
+    const lo = Math.floor(pos), hi = Math.ceil(pos);
+    return lo === hi ? sortedArr[lo] : sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * (pos - lo);
+  }
+
+  function getEffectiveTargetVals(){
+    const tObj = TARGETS.find(t => t.id === state.targetId) || TARGETS[0];
+    if(tObj.id === 'T3' || state.warmthTilt === 'std') return tObj.vals.slice();
+    const sign = state.warmthTilt === 'heavy' ? 1 : -1;
+    return tObj.vals.map((v, i) => {
+      const logDist = Math.log10(HELIX_30[i] / 800);
+      const delta = logDist < 0
+        ? Math.min(1.3, Math.max(0, -logDist * 1.8))
+        : Math.max(-1.1, Math.min(0, -logDist * 1.1));
+      return v + sign * delta;
+    });
+  }
+
+  function solveEqForSlot(slotId){
+    const raw = state.measurements[slotId];
+    if(!raw) return null;
+    const meas = applyCalToBands(raw);
+    const preset = PRESETS[state.presetKey];
+    const slotDef = getActiveSlotDef();
+    const band = getSlotBand(slotId);
+    const target = getEffectiveTargetVals();
+
+    const activeIdx = [];
+    for(let i = 0; i < 30; i++){
+      if(HELIX_30[i] >= band.hpf * 0.94 && HELIX_30[i] <= band.lpf * 1.06) activeIdx.push(i);
+    }
+    if(activeIdx.length === 0) return null;
+
+    let alignIdx = activeIdx.filter(i => HELIX_30[i] >= 315 && HELIX_30[i] <= 3500);
+    if(alignIdx.length < 3) alignIdx = activeIdx.slice();
+    const diffs = alignIdx.map(i => meas[i] - target[i]).sort((a,b) => a - b);
+    const levelOffset = percentile(diffs, 0.60);
+    const targetShifted = target.map(v => v + levelOffset);
+
+    const subsonicHz = Math.max(preset.subsonicHz || 63, band.hpf);
+    const guardFlags = new Array(30).fill('');
+    for(let i = 0; i < 30; i++){
+      const f = HELIX_30[i];
+      if(f < subsonicHz * 0.96) guardFlags[i] = '우퍼보호(<63Hz)';
+      else if(f >= 12500 && (targetShifted[i] - meas[i]) > 3.0) guardFlags[i] = '초고역보호';
+    }
+
+    const chLevels = { WF: 0, MID: 0, TW: 0 };
+    const workMeas = meas.slice();
+    const applyStage1 = state.useStage1 && !!slotDef.isAll;
+    if(applyStage1){
+      const wfIdx = activeIdx.filter(i => HELIX_30[i] >= subsonicHz && HELIX_30[i] <= preset.xoWfMid && !guardFlags[i]);
+      const twIdx = activeIdx.filter(i => HELIX_30[i] >= preset.xoMidTw && HELIX_30[i] <= 10000 && !guardFlags[i]);
+      if(wfIdx.length){
+        const errs = wfIdx.map(i => targetShifted[i] - workMeas[i]).sort((a,b) => a - b);
+        const wfErr = percentile(errs, 0.5);
+        if(Math.abs(wfErr) >= 1.25){
+          const g = Math.round(Math.max(-4.0, Math.min(3.0, wfErr * 0.65)) * 4) / 4;
+          chLevels.WF = g;
+          for(let i = 0; i < 30; i++){
+            workMeas[i] += g / (1 + Math.pow(HELIX_30[i] / preset.xoWfMid, 4));
+          }
+        }
+      }
+      if(twIdx.length){
+        const errs = twIdx.map(i => targetShifted[i] - workMeas[i]).sort((a,b) => a - b);
+        const twErr = percentile(errs, 0.5);
+        if(Math.abs(twErr) >= 1.25){
+          const g = Math.round(Math.max(-4.0, Math.min(2.0, twErr * 0.68)) * 4) / 4;
+          chLevels.TW = g;
+          for(let i = 0; i < 30; i++){
+            workMeas[i] += g / (1 + Math.pow(preset.xoMidTw / HELIX_30[i], 4));
+          }
+        }
+      }
+    }
+
+    const { maxBoost, maxCut, deadband, dipGuard } = state.limits;
+    const initErrAfterLvl = targetShifted.map((t, i) => t - workMeas[i]);
+    const dipFlag = new Array(30).fill(false);
+    const bandMinCut = new Array(30).fill(maxCut);
+    const bandMaxBoost = new Array(30).fill(maxBoost);
+    const punchProtected = new Array(30).fill(false);
+
+    for(let i = 0; i < 30; i++){
+      const f = HELIX_30[i];
+      if(f >= 12500) bandMaxBoost[i] = 0.0;
+      if(state.punchGuard){
+        if(f >= 63 && f <= 160){ bandMinCut[i] = Math.max(maxCut, -2.5); punchProtected[i] = true; }
+        else if(f >= 200 && f <= 315){ bandMinCut[i] = Math.max(maxCut, -3.0); punchProtected[i] = true; }
+      }
+      if(activeIdx.includes(i)){
+        if(guardFlags[i]){ dipFlag[i] = true; continue; }
+        const lE = i > 0 ? initErrAfterLvl[i-1] : initErrAfterLvl[i];
+        const rE = i < 29 ? initErrAfterLvl[i+1] : initErrAfterLvl[i];
+        if(f <= 500 && ((initErrAfterLvl[i] > 2.0 && lE < -1.0 && rE < -1.0) || (initErrAfterLvl[i] > 2.5 && (initErrAfterLvl[i] - 0.5*(lE + rE)) > 3.0))){
+          dipFlag[i] = true; guardFlags[i] = 'SBIR딥';
+        } else if(initErrAfterLvl[i] > dipGuard + 1.5){
+          dipFlag[i] = true;
+        }
+      }
+    }
+
+    const weights = new Array(30).fill(0);
+    let wSum = 0;
+    activeIdx.forEach(i => {
+      if(dipFlag[i] || guardFlags[i]) weights[i] = 0;
+      else {
+        const f = HELIX_30[i];
+        weights[i] = (f >= 400 && f <= 3150) ? 1.30 : ((f >= 63 && f <= 315) ? 1.15 : 1.0);
+        wSum += weights[i];
+      }
+    });
+    if(wSum === 0){ activeIdx.forEach(i => { weights[i] = 1; }); wSum = activeIdx.length; }
+
+    function calcWeightedRmse(errArr){
+      let sq = 0;
+      for(let i = 0; i < 30; i++) if(weights[i] > 0) sq += weights[i] * errArr[i] * errArr[i];
+      return Math.sqrt(sq / wSum);
+    }
+
+    const rmseRaw = calcWeightedRmse(targetShifted.map((t, i) => t - meas[i]));
+    const rmseAfterLvl = calcWeightedRmse(initErrAfterLvl);
+
+    const qCandidates = [1.2, 1.5, 2.0, 2.5, 3.5];
+    const maxFilters = state.maxPeqCount || 6;
+    const peqFilters = [];
+    const usedIdx = new Set();
+    let peqPred = workMeas.slice();
+
+    for(let s = 0; s < maxFilters; s++){
+      const curErr = targetShifted.map((t, i) => t - peqPred[i]);
+      const baseCost = calcWeightedRmse(curErr);
+      if(baseCost < 0.80) break;
+
+      let bestCand = null;
+      let bestScore = baseCost - 0.07;
+
+      for(let k = 0; k < activeIdx.length; k++){
+        const idx = activeIdx[k];
+        if(dipFlag[idx] || guardFlags[idx] || usedIdx.has(idx)) continue;
+        if(Math.abs(curErr[idx]) < 1.25) continue;
+        if(peqFilters.some(flt => Math.abs(idx - flt.idx) <= 1)) continue;
+
+        const sign = curErr[idx] > 0 ? 1 : -1;
+        const f0 = HELIX_30[idx];
+        for(let qi = 0; qi < qCandidates.length; qi++){
+          const q = qCandidates[qi];
+          let num = 0, den = 0;
+          for(let j = 0; j < 30; j++){
+            if(weights[j] <= 0) continue;
+            const u = peakingMagDb(HELIX_30[j], f0, sign, q, 48000);
+            num += weights[j] * curErr[j] * u;
+            den += weights[j] * u * u;
+          }
+          if(den < 1e-6) continue;
+          const gOpt = sign * (num / den);
+          const gQ = Math.round(Math.max(bandMinCut[idx], Math.min(bandMaxBoost[idx], gOpt)) * 4) / 4;
+          if(Math.abs(gQ) < 0.75) continue;
+
+          const newErr = curErr.map((e, j) => e - peakingMagDb(HELIX_30[j], f0, gQ, q, 48000));
+          const score = calcWeightedRmse(newErr) + (q >= 3.5 ? 0.03 : 0);
+          if(score < bestScore){
+            bestScore = score;
+            bestCand = { idx, freq: f0, q, gain: gQ, punchCapped: punchProtected[idx] && gOpt < bandMinCut[idx] - 0.25 };
+          }
+        }
+      }
+      if(!bestCand) break;
+      peqFilters.push(bestCand);
+      usedIdx.add(bestCand.idx);
+      for(let j = 0; j < 30; j++){
+        peqPred[j] += peakingMagDb(HELIX_30[j], bestCand.freq, bestCand.gain, bestCand.q, 48000);
+      }
+    }
+
+    for(let pass = 0; pass < 2; pass++){
+      for(let fi = 0; fi < peqFilters.length; fi++){
+        const flt = peqFilters[fi];
+        const predWo = peqPred.map((v, j) => v - peakingMagDb(HELIX_30[j], flt.freq, flt.gain, flt.q, 48000));
+        const errWo = targetShifted.map((t, j) => t - predWo[j]);
+        let bestG = flt.gain;
+        let bestC = calcWeightedRmse(targetShifted.map((t, j) => t - peqPred[j]));
+        for(let gTry = bandMinCut[flt.idx]; gTry <= bandMaxBoost[flt.idx] + 0.001; gTry += 0.25){
+          const gR = Math.round(gTry * 4) / 4;
+          if(Math.abs(gR) < 0.5) continue;
+          const c = calcWeightedRmse(errWo.map((e, j) => e - peakingMagDb(HELIX_30[j], flt.freq, gR, flt.q, 48000)));
+          if(c < bestC - 1e-4){ bestC = c; bestG = gR; }
+        }
+        flt.gain = bestG;
+        for(let j = 0; j < 30; j++){
+          peqPred[j] = predWo[j] + peakingMagDb(HELIX_30[j], flt.freq, bestG, flt.q, 48000);
+        }
+      }
+    }
+    peqFilters.sort((a,b) => a.freq - b.freq);
+
+    const rmseAfterPeq = calcWeightedRmse(targetShifted.map((t, i) => t - peqPred[i]));
+    let peqEDiff = 0, peqCnt = 0;
+    activeIdx.forEach(i => { if(!guardFlags[i]){ peqEDiff += (peqPred[i] - workMeas[i]); peqCnt++; } });
+    const peqMakeupDb = peqCnt ? Math.round((-(peqEDiff / peqCnt)) * 4) / 4 : 0;
+
+    const fineGains = new Array(30).fill(0);
+    const limFlag = new Array(30).fill(false);
+    const resWork = initErrAfterLvl.slice();
+    const fineDead = Math.max(deadband, 1.0);
+    for(let iter = 0; iter < 85; iter++){
+      let bestI = -1, bestAbs = fineDead;
+      for(let k = 0; k < activeIdx.length; k++){
+        const i = activeIdx[k];
+        if(dipFlag[i] || guardFlags[i]) continue;
+        const e = resWork[i];
+        if(e > 0 && fineGains[i] >= bandMaxBoost[i]) continue;
+        if(e < 0 && fineGains[i] <= bandMinCut[i]) continue;
+        if(Math.abs(e) > bestAbs){ bestAbs = Math.abs(e); bestI = i; }
+      }
+      if(bestI < 0) break;
+      const step = Math.max(-2.5, Math.min(2.5, resWork[bestI] * 0.6));
+      const nextG = Math.round(Math.max(bandMinCut[bestI], Math.min(bandMaxBoost[bestI], fineGains[bestI] + step)) * 4) / 4;
+      const delta = nextG - fineGains[bestI];
+      if(Math.abs(delta) < 0.25) break;
+      fineGains[bestI] = nextG;
+      if((nextG >= bandMaxBoost[bestI] && bandMaxBoost[bestI] > 0 && resWork[bestI] > 0.5) ||
+         (nextG <= bandMinCut[bestI] && resWork[bestI] < -0.5)) limFlag[bestI] = true;
+      for(let j = 0; j < 30; j++) resWork[j] -= peakingMagDb(HELIX_30[j], HELIX_30[bestI], delta, 4.3, 48000);
+    }
+    const finePred = workMeas.map((m, i) => {
+      let s = 0;
+      for(let j = 0; j < 30; j++) if(Math.abs(fineGains[j]) >= 0.25) s += peakingMagDb(HELIX_30[i], HELIX_30[j], fineGains[j], 4.3, 48000);
+      return m + s;
+    });
+    const rmseAfterFine = calcWeightedRmse(targetShifted.map((t, i) => t - finePred[i]));
+    const guardCount = guardFlags.filter(Boolean).length;
+
+    return {
+      slotId, meas, workMeas, targetShifted, activeIdx, dipFlag, limFlag, guardFlags, guardCount, punchProtected,
+      levelOffset, applyStage1, chLevels, rmseRaw, rmseAfterLvl,
+      peqFilters, peqPred, rmseAfterPeq, peqMakeupDb,
+      fineGains, finePred, rmseAfterFine
+    };
+  }
+
+  function evaluateDualPhase(slotDef){
+    const box = $('phaseBox');
+    if(!box) return;
+    if(state.slotMode !== 'dual' || !slotDef || !slotDef.xoHz){ box.classList.remove('show'); return; }
+    box.classList.add('show');
+    const dualRaw = state.measurements[slotDef.id];
+    if(!dualRaw){
+      box.innerHTML = `<strong>⚡ 크로스오버 위상 체크 (${fmtFreq(slotDef.xoHz)} Hz ±1/3옥타브)</strong><br><span style="color:var(--muted);">${slotDef.label} 동시 MMM 측정 시 위상 합산·상쇄를 자동 판정합니다.</span>`;
       return;
     }
     const dualMeas = applyCalToBands(dualRaw);
@@ -1277,7 +1770,19 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
         s.isAll ? 'is-all' : '',
         s.isRear ? 'is-rear' : ''
       ].join(' ');
-      return `<button type="button" class="${cls}" data-slot="${s.id}"><span class="sn">${s.label}</span><span class="sr">${s.range}</span></button>`; }).join('');  const band = getSlotBand(active.id); $('inputHpf').value = band.hpf; $('inputLpf').value = band.lpf; $('activeSlotPill').textContent = active.label; $('eqSlotBadge').textContent = active.label; $('slotHint').textContent = active.isAll ? `전체 합산 측정: 1단계 채널 게인(CH5·6 WF / CH3·4 MID / CH1·2 TW) + 2단계 스마트 PEQ를 자동 분리합니다.` : (state.slotMode === 'dual' ? `${active.label} 듀얼 합산: ${fmtFreq(active.xoHz)}Hz ±1/3옥타브 위상 합산·상쇄 자동 판정` : `${active.label} 개별 측정 (${band.hpf}Hz ~ ${band.lpf}Hz) — 나머지 채널은 PUZU 앱에서 MUTE 후 측정하세요.`);
+      return `<button type="button" class="${cls}" data-slot="${s.id}"><span class="sn">${s.label}</span><span class="sr">${s.range}</span></button>`;
+    }).join('');
+
+    const band = getSlotBand(active.id);
+    $('inputHpf').value = band.hpf;
+    $('inputLpf').value = band.lpf;
+    $('activeSlotPill').textContent = active.label;
+    $('eqSlotBadge').textContent = active.label;
+    $('slotHint').textContent = active.isAll
+      ? '전체 합산 측정: 1단계 채널 게인(CH5·6 WF / CH3·4 MID / CH1·2 TW) + 2단계 스마트 PEQ를 자동 분리합니다.'
+      : (state.slotMode === 'dual'
+          ? `${active.label} 듀얼 합산: ${fmtFreq(active.xoHz)}Hz ±1/3옥타브 위상 합산·상쇄 자동 판정`
+          : `${active.label} 개별 측정 (${band.hpf}Hz ~ ${band.lpf}Hz) — 나머지 채널은 PUZU 앱에서 MUTE 후 측정하세요.`);
   }
 
   function renderTargetGrid(){
@@ -1309,7 +1814,7 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
 
     if(res.applyStage1 && (res.chLevels.WF !== 0 || res.chLevels.TW !== 0)){
       s1Box.classList.add('show');
-      $('stage1RmsePill').textContent = `오차 ${res.rmseRaw.toFixed(2)} →${res.rmseAfterLvl.toFixed(2)} dB`;
+      $('stage1RmsePill').textContent = `오차 ${res.rmseRaw.toFixed(2)} → ${res.rmseAfterLvl.toFixed(2)} dB`;
       const fmtLvl = (v) => {
         const cls = v > 0 ? 'gain-pos' : (v < 0 ? 'gain-neg' : 'gain-zero');
         return `<span class="${cls}">${v === 0 ? '유지 (0.0)' : (v > 0 ? '+' : '') + v.toFixed(2) + ' dB'}</span>`;
@@ -1330,7 +1835,8 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
 
     $('statRmseBefore').textContent = res.rmseRaw.toFixed(2) + ' dB';
     $('statRmseAfter').textContent = rmseAfter.toFixed(2) + ' dB';
-    $('statActiveBands').textContent = isPeq ? `${res.peqFilters.length}개 PEQ` : `${fineCount} / 30`; $('statGuardCount').textContent = `${res.guardCount}개 보호`;
+    $('statActiveBands').textContent = isPeq ? `${res.peqFilters.length}개 PEQ` : `${fineCount} / 30`;
+    $('statGuardCount').textContent = `${res.guardCount}개 보호`;
 
     const guardedList = [];
     for(let i = 0; i < 30; i++){
@@ -1341,7 +1847,8 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
     if(guardedList.length || res.peqMakeupDb >= 0.75){
       mb.classList.add('show');
       const parts = [];
-      if(guardedList.length) parts.push(`<strong>🛡 자동 제외(보호):</strong> ${guardedList.join(', ')}`); if(res.peqMakeupDb >= 0.75) parts.push(`<strong>⚡ Mid 게인 보상:</strong> PEQ 적용 후 체감 음량이 줄면 CH3·4 MID 게인을 <code>+${res.peqMakeupDb.toFixed(2)} dB</code> 보정하세요.`);
+      if(guardedList.length) parts.push(`<strong>🛡 자동 제외(보호):</strong> ${guardedList.join(', ')}`);
+      if(res.peqMakeupDb >= 0.75) parts.push(`<strong>⚡ Mid 게인 보상:</strong> PEQ 적용 후 체감 음량이 줄면 CH3·4 MID 게인을 <code>+${res.peqMakeupDb.toFixed(2)} dB</code> 보정하세요.`);
       mb.innerHTML = parts.join('<br>');
     } else {
       mb.classList.remove('show');
@@ -1385,4 +1892,364 @@ table.eq-table tr.eq-row.checked td.chk-cell{text-decoration:none;color:#4ade80;
 
       rows.push(
         `<tr class="eq-row ${isChk ? 'checked' : ''}" data-chk="${key}" style="${inBand && !res.guardFlags[i] ? '' : 'opacity:0.45;'}">
-          <td><strong>#${i
+          <td><strong>#${i+1}</strong> ${fmtFreq(HELIX_30[i])}Hz</td>
+          <td>${res.workMeas[i].toFixed(1)}</td>
+          <td>${res.targetShifted[i].toFixed(1)}</td>
+          <td class="${gCls}">${gStr}</td>
+          <td>${tags}</td>
+          <td class="chk-cell">${isChk ? '✓' : '○'}</td>
+        </tr>`
+      );
+    }
+    fineBody.innerHTML = rows.join('');
+  }
+
+  function renderLrMatching(){
+    const pairs = PRESETS[state.presetKey].lrPairs || [];
+    const lines = [];
+    pairs.forEach(([idL, idR, title]) => {
+      const mL = state.measurements[idL], mR = state.measurements[idR];
+      if(mL && mR){
+        const cL = applyCalToBands(mL), cR = applyCalToBands(mR);
+        const b = getSlotBand(idL);
+        let sL = 0, sR = 0, cnt = 0;
+        for(let i = 0; i < 30; i++){
+          if(HELIX_30[i] >= b.hpf && HELIX_30[i] <= b.lpf){ sL += cL[i]; sR += cR[i]; cnt++; }
+        }
+        if(cnt > 0){
+          const diff = (sL / cnt) - (sR / cnt);
+          const absD = Math.abs(diff);
+          const action = absD < 0.3
+            ? '✅ 균형 양호'
+            : (diff > 0 ? `→ 홀수(L) 채널 게인 ${(-absD).toFixed(1)} dB 감소 권장` : `→ 짝수(R) 채널 게인 ${(-absD).toFixed(1)} dB 감소 권장`);
+          lines.push(`${title}: L-R = ${diff >= 0 ? '+' : ''}${diff.toFixed(2)} dB  ${action}`);
+        }
+      }
+    });
+    $('lrMatchText').textContent = lines.length
+      ? lines.join('\n')
+      : '좌/우 페어(CH1·2 TW, CH3·4 MID, CH5·6 WF, CH7·8 REAR)를 각각 측정하면 L-R 출력 편차를 자동 계산합니다.';
+  }
+
+  function updateCalUi(){
+    const hasCal = state.calPoints.length > 0;
+    $('btnCalMinus').classList.toggle('active', state.calPolarity === 'minus');
+    $('btnCalPlus').classList.toggle('active', state.calPolarity === 'plus');
+    $('btnCalOff').classList.toggle('active', state.calPolarity === 'off');
+    if(!hasCal){
+      setPill('calStatusPill', '미적용', '');
+      $('calInfo').textContent = 'Dayton Audio 홈페이지에서 시리얼 번호로 받은 iMM-6C 보정 파일(.txt)을 로드하세요. (표준은 -Cal 적용)';
+    } else {
+      const modeLbl = state.calPolarity === 'minus' ? '-Cal 적용' : (state.calPolarity === 'plus' ? '+Cal 역적용' : 'OFF');
+      setPill('calStatusPill', modeLbl, state.calPolarity === 'off' ? 'warn' : 'ok');
+      $('calInfo').textContent = `파일: ${state.calFileName || '저장된 보정파일'} (${state.calPoints.length}포인트) | 상태: ${modeLbl}`;
+    }
+    drawCalCanvas();
+  }
+
+  function recomputeAll(){
+    const slotDef = getActiveSlotDef();
+    currentEqResult = solveEqForSlot(slotDef.id);
+    evaluateDualPhase(slotDef);
+    renderEqTables();
+    renderLrMatching();
+    drawRtaCanvas();
+  }
+
+  function copyReport(){
+    const slotDef = getActiveSlotDef();
+    const res = currentEqResult;
+    const tObj = TARGETS.find(t => t.id === state.targetId) || TARGETS[0];
+    if(!res){ showToast('복사할 측정 데이터가 없습니다.'); return; }
+
+    const lines = [
+      `[쉐보레 올란도 · PUZU PZ-C31S 3-Way RTA 세팅 리포트]`,
+      `모드: ${PRESETS[state.presetKey].name} | 슬롯: ${slotDef.label}`,
+      `타겟 커브: ${tObj.name} | iMM-6C 보정: ${state.calFileName || '미적용'} (${state.calPolarity})`,
+      `오차 개선: 원본 ${res.rmseRaw.toFixed(2)} dB → 게인후 ${res.rmseAfterLvl.toFixed(2)} dB → PEQ후 ${res.rmseAfterPeq.toFixed(2)} dB`
+    ];
+    if(res.applyStage1){
+      lines.push('', '--- 🎚 1단계: PUZU PZ-C31S 채널 게인 ---');
+      lines.push(`CH5·6 WF (65~315Hz): ${res.chLevels.WF>=0?'+':''}${res.chLevels.WF.toFixed(2)} dB`);
+      lines.push(`CH3·4 MID (315~3.5kHz): ${res.chLevels.MID>=0?'+':''}${res.chLevels.MID.toFixed(2)} dB`);
+      lines.push(`CH1·2 TW (3.5k~20kHz): ${res.chLevels.TW>=0?'+':''}${res.chLevels.TW.toFixed(2)} dB`);
+    }
+    lines.push('', `--- 🎯 2단계: 스마트 PEQ (${res.peqFilters.length}개) ---`);
+    res.peqFilters.forEach((p, idx) => {
+      const ch = `[${getChannelTagForFreq(p.freq, slotDef.id).text}] `;
+      lines.push(`PEQ${idx+1}: ${ch}${fmtFreq(p.freq)}Hz | Gain ${p.gain>0?'+':''}${p.gain.toFixed(2)}dB | Q ${p.q.toFixed(1)} (${getBandRoleText(p.freq, p.gain)})`);
+    });
+    lines.push('', '--- L/R 채널 게인 매칭 ---', $('lrMatchText').textContent);
+
+    const text = lines.join('\n');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(() => showToast('PUZU PZ-C31S 세팅 리포트 복사 완료')).catch(() => fallbackCopy(text));
+    } else fallbackCopy(text);
+  }
+
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); showToast('리포트 복사 완료'); }
+    catch(_){ showToast('복사 실패 — 브라우저 권한 확인'); }
+    document.body.removeChild(ta);
+  }
+
+  function bindEvents(){
+    $('btnSpecModal').addEventListener('click', () => {
+      const box = $('specSummaryBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+
+    $('btnModeRaw').addEventListener('click', () => {
+      state.micMode = 'raw'; $('btnModeRaw').classList.add('active'); $('btnModeCompat').classList.remove('active');
+      saveState(); if(isMicRunning) startMic();
+    });
+    $('btnModeCompat').addEventListener('click', () => {
+      state.micMode = 'compat'; $('btnModeCompat').classList.add('active'); $('btnModeRaw').classList.remove('active');
+      saveState(); if(isMicRunning) startMic();
+    });
+    $('micSelect').addEventListener('change', (e) => { state.selectedDeviceId = e.target.value; if(isMicRunning) startMic(); });
+    $('btnRefreshMic').addEventListener('click', () => refreshMicDevices().then(() => showToast('마이크 목록 갱신')));
+    $('btnMicToggle').addEventListener('click', () => isMicRunning ? stopMic() : startMic());
+    $('btnSimMic').addEventListener('click', () => safeRun('테스트 신호', startSimMic));
+    $('btnPinkGen').addEventListener('click', () => safeRun('핑크노이즈', togglePinkGen));
+    $('trimSlider').addEventListener('input', (e) => {
+      state.trimDb = parseInt(e.target.value, 10) || 0; $('trimVal').textContent = state.trimDb + ' dB'; saveState();
+    });
+
+    $('calFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => safeRun('보정파일 파싱', () => {
+        const pts = parseCalText(String(reader.result || ''));
+        if(pts.length < 3){ showToast('유효한 주파수/dB 데이터를 찾지 못했습니다.'); return; }
+        state.calFileName = file.name; state.calPoints = pts;
+        if(state.calPolarity === 'off') state.calPolarity = 'minus';
+        recomputeCalBands(); updateCalUi(); recomputeAll(); saveState();
+        showToast(`iMM-6C 보정 파일 로드 완료 (${pts.length}포인트)`);
+      });
+      reader.readAsText(file); e.target.value = '';
+    });
+    $('btnCalClear').addEventListener('click', () => {
+      state.calFileName = ''; state.calPoints = []; recomputeCalBands(); updateCalUi(); recomputeAll(); saveState();
+      showToast('캘리브레이션 초기화됨');
+    });
+    ['minus','plus','off'].forEach(mode => {
+      const btnId = mode === 'minus' ? 'btnCalMinus' : (mode === 'plus' ? 'btnCalPlus' : 'btnCalOff');
+      $(btnId).addEventListener('click', () => { state.calPolarity = mode; updateCalUi(); recomputeAll(); saveState(); });
+    });
+
+    $('presetSelect').addEventListener('change', (e) => {
+      state.presetKey = e.target.value;
+      const list = state.slotMode === 'single' ? PRESETS[state.presetKey].single : PRESETS[state.presetKey].dual;
+      state.activeSlotId = list[list.length - 1].id;
+      renderSlotGrid(); recomputeAll(); saveState();
+    });
+    $('btnSlotSingle').addEventListener('click', () => {
+      state.slotMode = 'single'; $('btnSlotSingle').classList.add('active'); $('btnSlotDual').classList.remove('active');
+      renderSlotGrid(); recomputeAll(); saveState();
+    });
+    $('btnSlotDual').addEventListener('click', () => {
+      state.slotMode = 'dual'; $('btnSlotDual').classList.add('active'); $('btnSlotSingle').classList.remove('active');
+      renderSlotGrid(); recomputeAll(); saveState();
+    });
+    $('slotGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-slot]'); if(!btn) return;
+      state.activeSlotId = btn.dataset.slot; renderSlotGrid(); recomputeAll(); saveState();
+    });
+    $('btnApplyBand').addEventListener('click', () => {
+      const hpf = Math.max(20, Math.min(20000, parseFloat($('inputHpf').value) || 65));
+      const lpf = Math.max(hpf + 5, Math.min(20000, parseFloat($('inputLpf').value) || 20000));
+      state.customBands[state.activeSlotId] = { hpf, lpf };
+      renderSlotGrid(); recomputeAll(); saveState(); showToast(`유효 대역 ${hpf}Hz ~ ${lpf}Hz 적용`);
+    });
+    $('btnMmmStart').addEventListener('click', () => safeRun('MMM 시작', startMmm));
+    $('btnMmmStop').addEventListener('click', () => safeRun('MMM 완료', finishMmm));
+    $('btnSaveBefore').addEventListener('click', () => {
+      const cur = state.measurements[state.activeSlotId];
+      if(!cur){ showToast('먼저 현재 슬롯을 측정하세요.'); return; }
+      state.snapshots[state.activeSlotId] = Object.assign({}, state.snapshots[state.activeSlotId], { before: cur.slice() });
+      drawRtaCanvas(); saveState(); showToast('Before 기준 곡선 저장 완료');
+    });
+    $('btnSaveAfter').addEventListener('click', () => {
+      const cur = state.measurements[state.activeSlotId];
+      if(!cur){ showToast('먼저 현재 슬롯을 측정하세요.'); return; }
+      state.snapshots[state.activeSlotId] = Object.assign({}, state.snapshots[state.activeSlotId], { after: cur.slice() });
+      drawRtaCanvas(); saveState(); showToast('After 비교 곡선 저장 완료');
+    });
+    $('btnDelSlot').addEventListener('click', () => {
+      delete state.measurements[state.activeSlotId]; delete state.snapshots[state.activeSlotId];
+      renderSlotGrid(); recomputeAll(); saveState(); showToast('현재 슬롯 데이터 삭제됨');
+    });
+    $('btnExportJson').addEventListener('click', () => {
+      const dataStr = localStorage.getItem(STORAGE_KEY) || JSON.stringify(state);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `orlando_puzu_c31s_rta_${new Date().toISOString().slice(0,10)}.json`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('튜닝 세션 JSON 백업 완료');
+    });
+    $('jsonImportInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0]; if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => safeRun('JSON 복원', () => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(JSON.parse(String(reader.result || '{}'))));
+        loadState(); syncUiFromState(); recomputeAll(); showToast('JSON 백업 세션 복원 완료');
+      });
+      reader.readAsText(file); e.target.value = '';
+    });
+    $('btnResetAll').addEventListener('click', () => {
+      if(!confirm('저장된 모든 측정값과 캘리브레이션, 체크 내역을 초기화할까요?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state.measurements = {}; state.snapshots = {}; state.customBands = {};
+      state.checkedRows = {}; state.calFileName = ''; state.calPoints = [];
+      recomputeCalBands(); syncUiFromState(); recomputeAll();
+      showToast('전체 데이터가 초기화되었습니다.');
+    });
+
+    $('btnRtaSmooth').addEventListener('click', () => {
+      state.smoothIdx = (state.smoothIdx + 1) % SMOOTH_MODES.length;
+      $('btnRtaSmooth').textContent = SMOOTH_MODES[state.smoothIdx].label;
+      applyAnalyserSmoothing(); saveState();
+      showToast('실시간 표시 ' + SMOOTH_MODES[state.smoothIdx].label);
+    });
+    $('btnYLock').addEventListener('click', () => {
+      state.yLock = !state.yLock;
+      if(state.yLock) state.yLockedCenter = Math.round(smoothCenterDb);
+      $('btnYLock').textContent = state.yLock ? 'Y축: 고정' : 'Y축: 자동';
+      $('btnYLock').classList.toggle('active', state.yLock);
+      drawRtaCanvas(); saveState();
+    });
+    $('btnYScale').addEventListener('click', () => {
+      state.yScaleWide = !state.yScaleWide;
+      $('btnYScale').textContent = state.yScaleWide ? '±30dB' : '±18dB';
+      drawRtaCanvas(); saveState();
+    });
+    $('targetGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-target]'); if(!btn) return;
+      state.targetId = btn.dataset.target; renderTargetGrid(); recomputeAll(); saveState();
+    });
+    [['btnTiltLight','light'],['btnTiltStd','std'],['btnTiltHeavy','heavy']].forEach(([id, mode]) => {
+      $(id).addEventListener('click', () => {
+        state.warmthTilt = mode;
+        syncTiltUi();
+        recomputeAll();
+        saveState();
+      });
+    });
+
+    function applyLimitPreset(boost, cut, dead, dip, punchOn, stage1On, maxPeq, activeBtnId){
+      state.limits = { maxBoost: boost, maxCut: cut, deadband: dead, dipGuard: dip };
+      state.punchGuard = punchOn; state.useStage1 = stage1On; state.maxPeqCount = maxPeq;
+      $('limBoost').value = boost; $('limCut').value = cut; $('limDip').value = dip;
+      $('chkPunchGuard').checked = punchOn; $('chkStage1').checked = stage1On; $('selMaxPeq').value = String(maxPeq);
+      ['btnLimPunch','btnLimSafe','btnLimFull'].forEach(id => $(id).classList.toggle('active', id === activeBtnId));
+      recomputeAll(); saveState();
+    }
+    $('btnLimPunch').addEventListener('click', () => applyLimitPreset(2.5, -6.0, 1.25, 5.0, true,  true, 6, 'btnLimPunch'));
+    $('btnLimSafe').addEventListener('click',  () => applyLimitPreset(0.0, -6.0, 1.25, 5.0, true,  true, 4, 'btnLimSafe'));
+    $('btnLimFull').addEventListener('click',  () => applyLimitPreset(4.0, -10.0, 0.75, 6.0, false, true, 8, 'btnLimFull'));
+
+    $('chkPunchGuard').addEventListener('change', (e) => { state.punchGuard = e.target.checked; recomputeAll(); saveState(); });
+    $('chkStage1').addEventListener('change', (e) => { state.useStage1 = e.target.checked; recomputeAll(); saveState(); });
+    $('selMaxPeq').addEventListener('change', (e) => { state.maxPeqCount = parseInt(e.target.value, 10) || 6; recomputeAll(); saveState(); });
+    ['limBoost','limCut','limDip'].forEach(id => {
+      $(id).addEventListener('change', () => {
+        state.limits.maxBoost = Math.max(0, Math.min(6, parseFloat($('limBoost').value) || 0));
+        state.limits.maxCut   = Math.max(-15, Math.min(-2, parseFloat($('limCut').value) || -6));
+        state.limits.dipGuard = Math.max(3, Math.min(12, parseFloat($('limDip').value) || 5));
+        ['btnLimPunch','btnLimSafe','btnLimFull'].forEach(b => $(b).classList.remove('active'));
+        recomputeAll(); saveState();
+      });
+    });
+
+    $('btnTabPeq').addEventListener('click', () => {
+      state.eqTab = 'peq'; $('btnTabPeq').classList.add('active'); $('btnTabFine').classList.remove('active');
+      $('smartPeqWrap').style.display = 'block'; $('fineEqWrap').style.display = 'none';
+      renderEqTables(); drawRtaCanvas(); saveState();
+    });
+    $('btnTabFine').addEventListener('click', () => {
+      state.eqTab = 'fine'; $('btnTabFine').classList.add('active'); $('btnTabPeq').classList.remove('active');
+      $('fineEqWrap').style.display = 'block'; $('smartPeqWrap').style.display = 'none';
+      renderEqTables(); drawRtaCanvas(); saveState();
+    });
+
+    ['smartPeqBody','fineEqBody'].forEach(id => {
+      $(id).addEventListener('click', (e) => {
+        const tr = e.target.closest('tr[data-chk]'); if(!tr) return;
+        const k = tr.dataset.chk; state.checkedRows[k] = !state.checkedRows[k];
+        renderEqTables(); saveState();
+      });
+    });
+
+    $('btnCopyReport').addEventListener('click', () => safeRun('리포트 복사', copyReport));
+    $('btnClearChecks').addEventListener('click', () => {
+      state.checkedRows = {}; renderEqTables(); saveState(); showToast('입력 완료 체크 초기화됨');
+    });
+
+    window.addEventListener('resize', () => { drawCalCanvas(); drawRtaCanvas(); });
+  }
+
+  function syncTiltUi(){
+    $('btnTiltLight').classList.toggle('active', state.warmthTilt === 'light');
+    $('btnTiltStd').classList.toggle('active', state.warmthTilt === 'std');
+    $('btnTiltHeavy').classList.toggle('active', state.warmthTilt === 'heavy');
+    const lbl = state.warmthTilt === 'heavy' ? '중저역 두툼하게 (+1.2)' : (state.warmthTilt === 'light' ? '단단·깔끔하게 (-1.2)' : '표준 밸런스 (권장)');
+    setPill('warmthBadge', lbl, state.warmthTilt === 'light' ? 'info' : 'warn');
+  }
+
+  function syncUiFromState(){
+    $('btnModeRaw').classList.toggle('active', state.micMode === 'raw');
+    $('btnModeCompat').classList.toggle('active', state.micMode === 'compat');
+    $('trimSlider').value = state.trimDb;
+    $('trimVal').textContent = state.trimDb + ' dB';
+    $('presetSelect').value = state.presetKey;
+    $('btnSlotSingle').classList.toggle('active', state.slotMode === 'single');
+    $('btnSlotDual').classList.toggle('active', state.slotMode === 'dual');
+    $('btnRtaSmooth').textContent = SMOOTH_MODES[state.smoothIdx].label;
+    $('btnYLock').textContent = state.yLock ? 'Y축: 고정' : 'Y축: 자동';
+    $('btnYLock').classList.toggle('active', state.yLock);
+    $('btnYScale').textContent = state.yScaleWide ? '±30dB' : '±18dB';
+    $('chkPunchGuard').checked = state.punchGuard;
+    $('chkStage1').checked = state.useStage1;
+    $('selMaxPeq').value = String(state.maxPeqCount);
+    $('limBoost').value = state.limits.maxBoost;
+    $('limCut').value = state.limits.maxCut;
+    $('limDip').value = state.limits.dipGuard;
+    $('btnTabPeq').classList.toggle('active', state.eqTab === 'peq');
+    $('btnTabFine').classList.toggle('active', state.eqTab === 'fine');
+    $('smartPeqWrap').style.display = state.eqTab === 'peq' ? 'block' : 'none';
+    $('fineEqWrap').style.display = state.eqTab === 'fine' ? 'block' : 'none';
+    syncTiltUi(); updateCalUi(); renderSlotGrid(); renderTargetGrid();
+  }
+
+  function loop(){
+    safeRun('RTA 프레임 루프', () => {
+      if(isMicRunning || isSimRunning){
+        sampleFrame();
+        drawRtaCanvas();
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+
+  if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
+
+  safeRun('앱 초기화', () => {
+    const restored = loadState();
+    bindEvents();
+    syncUiFromState();
+    recomputeAll();
+    refreshMicDevices();
+    if(restored) $('saveBadge').textContent = '💾 이전 세션 복원됨';
+    loop();
+  });
+})();
+</script>
+</body>
+</html>
