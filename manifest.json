@@ -1,7 +1,7 @@
 {
-  "name": "AudioStter RTA — HELIX Punch+Vocal v1.6.2",
+  "name": "AudioStter RTA — HELIX PhaseScan v1.8.2",
   "short_name": "AudioStter",
-  "description": "Heavy Tight Punchy Bass & Clear Vocal Target Curve + HELIX DSP 2-Stage Analyzer (v1.6.2)",
+  "description": "T14 Jazz Punch (Contrabass & Saxophone) Target, SUB+Front Phase Scan, LM+Shelf PEQ & SQ Audit (v1.8.2)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
