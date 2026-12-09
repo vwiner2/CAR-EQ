@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
 <link rel="manifest" href="./manifest.json">
-<title>AudioStter RTA — 올란도 3-Way PhaseScan v1.8.2</title>
+<title>AudioStter RTA — 올란도 3-Way PhaseScan v1.9</title>
 <style>
 :root{
   --bg:#0b0f17;
@@ -539,7 +539,7 @@ canvas.phase-canvas{
     <div>
       <div class="brand-title">AudioStter RTA</div>
       <div class="brand-sub">
-        <span class="badge">올란도 3-Way PhaseScan v1.8.2</span>
+        <span class="badge">올란도 3-Way PhaseScan v1.9</span>
         <span class="badge badge-save" id="saveBadge">💾 자동저장 대기</span>
       </div>
     </div>
@@ -842,8 +842,9 @@ canvas.phase-canvas{
   <!-- SECTION 4: RTA & 11 TARGET CURVES -->
   <section class="card" id="sec4">
     <div class="card-head">
-      <div class="card-title"><span class="num-dot">4</span> 실시간 1/3옥타브 RTA &amp; 타겟</div>
-      <div class="row" style="gap:5px;">
+      <div class="card-title"><span class="num-dot">4</span> 고해상도 1/12oct RTA &amp; 타겟</div>
+      <div class="row" style="gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="btn sm" id="btnPeakReset" title="실시간 Peak Hold 점선 초기화">Peak 리셋</button>
         <button class="btn sm" id="btnGraphAllSlots">전체슬롯: OFF</button>
         <button class="btn sm" id="btnRtaSmooth">스무딩: 보통</button>
         <button class="btn sm" id="btnYLock">Y축: 자동</button>
@@ -871,7 +872,8 @@ canvas.phase-canvas{
     </div>
 
     <div class="legend" id="singleLegend">
-      <span class="leg-item"><span class="leg-sw" style="background:#38bdf8;"></span>실시간</span>
+      <span class="leg-item"><span class="leg-sw" style="background:#38bdf8;"></span>실시간(1/12oct)</span>
+      <span class="leg-item"><span class="leg-sw" style="background:#f43f5e;"></span>Peak Hold</span>
       <span class="leg-item"><span class="leg-sw" style="background:#22c55e;"></span>저장 평균(MMM)</span>
       <span class="leg-item"><span class="leg-sw" style="background:#a855f7;"></span>타겟 커브</span>
       <span class="leg-item"><span class="leg-sw" style="background:#facc15;"></span>2단계 보정 예측</span>
@@ -976,8 +978,8 @@ canvas.phase-canvas{
       </div>
 
       <div class="hint" style="margin-top:0;">
-        • <strong>⚡ LM 비선형 + 🎚 Low/High-Shelf 연동:</strong> Greedy 초기값 위에 Levenberg-Marquardt로 <code>Peak · Low-Shelf · High-Shelf</code>의 <code>Freq·Q·Gain</code>을 동시 최적화합니다. 광대역 레벨·기울기는 부드러운 <code>Shelf (Q 0.5~1.0)</code>로 처리해 필터 소모와 위상 회전을 최소화합니다.<br>
-        • <strong>🎚 1단계 통합 레벨(-12~+4dB) ON/OFF:</strong> 1·2단계가 <strong>동일 패스밴드 기준선</strong>을 공유해 단차 없이 정렬됩니다. <strong>ON</strong>이면 Output Level(고감도 트위터 최대 <code>-12dB</code> 지원)을 먼저 산출하고, <strong>OFF</strong>이면 EQ(광대역 <code>Q0.7~</code>)가 자동 흡수합니다.<br>
+        • <strong>⚡ LM 비선형 + 🎚 Low/High-Shelf 연동:</strong> Greedy 초기값 위에 Levenberg-Marquardt로 <code>Peak · Low-Shelf · High-Shelf</code>의 <code>Freq·Q·Gain</code>을 동시 최적화합니다. 광대역 레벨·기울기는 부드러운 <code>Shelf (Q 0.7 고정)</code>로 처리해 필터 소모와 위상 회전을 최소화합니다.<br>
+        • <strong>🎚 1단계 통합 레벨(-12~+4dB) ON/OFF:</strong> 1·2단계가 <strong>동일 패스밴드 기준선</strong>을 공유해 단차 없이 정렬됩니다. <strong>ON</strong>이면 Output Level(고감도 트위터 최대 <code>-12dB</code> 지원)을 먼저 산출하고, <strong>OFF</strong>이면 EQ(광대역 <code>Q0.4~</code>)가 자동 흡수합니다.<br>
         • <strong>🚗 대칭·펀치 가드:</strong> <code>L</code> 도어 과컷(<code>-4dB</code>) · <code>R</code> 콘솔 회절 부스트(<code>0dB</code>) · <code>&lt;160Hz ≤1.5dB</code> 좌우 제한 · <code>63~160Hz -2.5dB</code> 보호.
       </div>
     </div>
@@ -1170,11 +1172,12 @@ canvas.phase-canvas{
     2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000
   ];
 
-  // 1/12-Octave High-Resolution Grid (25 ~ 504 Hz, 53 integer-Hz points) for 1Hz precision low/mid-bass PEQ
+  // 1/12-Octave High-Resolution Grid (25 ~ 20,000 Hz, 116 points) for Spectroid-grade full-spectrum RTA & precision PEQ
   const HR_FREQS = (() => {
     const arr = [];
-    for(let k = 0; k <= 52; k++){
-      const f = Math.round(25 * Math.pow(2, k / 12));
+    for(let k = 0; k <= 115; k++){
+      const raw = 25 * Math.pow(2, k / 12);
+      const f = raw < 1000 ? Math.round(raw) : Math.round(raw / 5) * 5;
       if(arr.length === 0 || f > arr[arr.length - 1]) arr.push(f);
     }
     return arr;
@@ -1190,9 +1193,9 @@ canvas.phase-canvas{
   ];
 
   const SMOOTH_MODES = [
-    { key: 'fast', label: '스무딩: 빠름', analyserTc: 0.45, emaAlpha: 0.45 },
-    { key: 'med',  label: '스무딩: 보통', analyserTc: 0.72, emaAlpha: 0.22 },
-    { key: 'slow', label: '스무딩: 느림', analyserTc: 0.85, emaAlpha: 0.11 }
+    { key: 'fast', label: '스무딩: 빠름', analyserTc: 0.25, emaAlpha: 0.62 },
+    { key: 'med',  label: '스무딩: 보통', analyserTc: 0.58, emaAlpha: 0.30 },
+    { key: 'slow', label: '스무딩: 느림', analyserTc: 0.80, emaAlpha: 0.14 }
   ];
 
   const PRESETS = {
@@ -1356,6 +1359,13 @@ canvas.phase-canvas{
   let liveRawDb = new Array(30).fill(-110);
   let liveHrRawDb = new Array(HR_FREQS.length).fill(-110);
   let displayLiveDb = new Array(30).fill(-110);
+  let displayLiveHrDb = new Array(HR_FREQS.length).fill(-110);
+  let rtaPeakHoldHrDb = new Array(HR_FREQS.length).fill(-110);
+  let rtaPeakHold30Db = new Array(30).fill(-110);
+  function resetRtaPeakHold(){
+    rtaPeakHoldHrDb.fill(-110);
+    rtaPeakHold30Db.fill(-110);
+  }
   let smoothCenterDb = -30;
   let lastRmsDb = -100, lastPeakDb = -100, peakHoldDb = -100, peakHoldTs = 0;
   let idleNoiseRmsDb = null;
@@ -1920,6 +1930,8 @@ canvas.phase-canvas{
     freqData = new Float32Array(analyser.frequencyBinCount);
     timeData = new Float32Array(analyser.fftSize);
     displayLiveDb.fill(-110);
+    displayLiveHrDb.fill(-110);
+    resetRtaPeakHold();
 
     isMicRunning = true;
     await refreshMicDevices();
@@ -1941,6 +1953,8 @@ canvas.phase-canvas{
     stopMic().then(() => {
       isSimRunning = true;
       displayLiveDb.fill(-110);
+      displayLiveHrDb.fill(-110);
+      resetRtaPeakHold();
       $('btnSimMic').classList.add('active');
       setPill('micStatusPill', '가상 마이크', 'info');
       updateDiag();
@@ -2069,6 +2083,16 @@ canvas.phase-canvas{
     for(let i = 0; i < 30; i++){
       if(displayLiveDb[i] <= -108 || !isFinite(displayLiveDb[i])) displayLiveDb[i] = liveRawDb[i];
       else displayLiveDb[i] = displayLiveDb[i] * (1 - alpha) + liveRawDb[i] * alpha;
+      if(isFinite(displayLiveDb[i]) && displayLiveDb[i] > -108 && displayLiveDb[i] > rtaPeakHold30Db[i]){
+        rtaPeakHold30Db[i] = displayLiveDb[i];
+      }
+    }
+    for(let i = 0; i < HR_FREQS.length; i++){
+      if(displayLiveHrDb[i] <= -108 || !isFinite(displayLiveHrDb[i])) displayLiveHrDb[i] = liveHrRawDb[i];
+      else displayLiveHrDb[i] = displayLiveHrDb[i] * (1 - alpha) + liveHrRawDb[i] * alpha;
+      if(isFinite(displayLiveHrDb[i]) && displayLiveHrDb[i] > -108 && displayLiveHrDb[i] > rtaPeakHoldHrDb[i]){
+        rtaPeakHoldHrDb[i] = displayLiveHrDb[i];
+      }
     }
 
     const dispRms = lastRmsDb + state.trimDb;
@@ -2854,8 +2878,8 @@ canvas.phase-canvas{
         const tp = types[k];
         const loL = tp === 'lowshelf' ? lsMinLog : (tp === 'highshelf' ? hsMinLog : fMinLog);
         const hiL = tp === 'lowshelf' ? lsMaxLog : (tp === 'highshelf' ? hsMaxLog : fMaxLog);
-        const qLo = (tp === 'lowshelf' || tp === 'highshelf') ? 0.5 : qMin;
-        const qHi = (tp === 'lowshelf' || tp === 'highshelf') ? 1.0 : qMax;
+        const qLo = (tp === 'lowshelf' || tp === 'highshelf') ? 0.7 : qMin;
+        const qHi = (tp === 'lowshelf' || tp === 'highshelf') ? 0.7 : qMax;
         const lf = Math.max(loL, Math.min(hiL, th[3*k] / SF));
         const f = Math.pow(2, lf);
         const q = Math.max(qLo, Math.min(qHi, th[3*k+1] * SQ));
@@ -3068,8 +3092,8 @@ canvas.phase-canvas{
       const isShelf = (tp === 'lowshelf' || tp === 'highshelf');
       const fRaw = Math.pow(2, th[3*k] / SF);
       const fQ = fRaw < 1000 ? Math.round(fRaw) : Math.round(fRaw / 10) * 10;
-      const qLo = isShelf ? 0.5 : qMin;
-      const qHi = isShelf ? 1.0 : qMax;
+      const qLo = isShelf ? 0.7 : qMin;
+      const qHi = isShelf ? 0.7 : qMax;
       const qQ = Math.round(Math.max(qLo, Math.min(qHi, th[3*k+1] * SQ)) * 10) / 10;
       const bnd = getParamBounds(k, fQ);
       const gRaw = th[3*k+2] * SG;
@@ -3078,7 +3102,7 @@ canvas.phase-canvas{
       qFilters.push({
         type: tp,
         freq: fQ, q: qQ, gain: gQ,
-        isHrPrecise: !isShelf && cfg.useHrGrid && fQ <= 520,
+        isHrPrecise: !isShelf && cfg.useHrGrid && fQ <= 16000,
         isBroadLevel: !isShelf && cfg.useBroadQ && qQ <= 0.95,
         isLmOpt: true,
         punchCapped: bnd.pProt && gRaw < bnd.minC - 0.15,
@@ -3323,43 +3347,49 @@ canvas.phase-canvas{
 
     // 5. Stage 2: High-Resolution (1/12-Oct 25~504Hz + 1/3-Oct 630~20kHz) 1Hz Precision PEQ Engine
     const rawHr = state.hrMeasurements[slotId];
-    const useHrGrid = state.hrPeqMode && band.hpf <= 500;
+    const hasFullHr = !!(rawHr && rawHr.length === HR_FREQS.length);
+    const useHrGrid = state.hrPeqMode && (hasFullHr || band.hpf <= 500);
     let optFreqs = [], optMeas = [], optTgt = [], optW = [], optSkip = [];
 
     if(useHrGrid){
-      const calHr = rawHr ? applyCalToFreqArray(rawHr, HR_FREQS) : null;
-      // 5a. Low/Mid-Bass 1/12-oct points (25~504Hz) — weight scaled by 0.25 for exact equal-octave balance
+      const calHr = hasFullHr ? applyCalToFreqArray(rawHr, HR_FREQS) : (rawHr ? applyCalToFreqArray(rawHr, HR_FREQS.slice(0, rawHr.length)) : null);
+      const hrLimitHz = hasFullHr ? 20000 : 504;
+      // 5a. Full-Spectrum 1/12-oct points (25~20,000Hz) — weight scaled by 0.25 for exact equal-octave balance
       for(let i = 0; i < HR_FREQS.length; i++){
         const f = HR_FREQS[i];
+        if(f > hrLimitHz) break;
         if(f < band.hpf * 0.94 || f > band.lpf * 1.06) continue;
-        let mVal = calHr ? calHr[i] : interpLogArray(f, HELIX_30, meas);
+        let mVal = (calHr && i < calHr.length) ? calHr[i] : interpLogArray(f, HELIX_30, meas);
         if(applyStage1){
           if(chLevels.SUB !== 0) mVal += chLevels.SUB / (1 + Math.pow(f / effXo.xoSub, 4));
           if(chLevels.HIGH !== 0) mVal += chLevels.HIGH / (1 + Math.pow(effXo.xoTw / f, 4));
         }
         const tVal = evalAcousticTargetAtFreq(f, slotId, baseTarget30) + levelOffset;
         optFreqs.push(f); optMeas.push(mVal); optTgt.push(tVal);
-        // Check nearest 30-band guard/dip status
+        // Check nearest 30-band guard/dip status across full 30 bands
         let near30 = 0, nearD = 1e9;
-        for(let j = 0; j < 14; j++){
+        for(let j = 0; j < 30; j++){
           const d = Math.abs(Math.log2(f / HELIX_30[j]));
           if(d < nearD){ nearD = d; near30 = j; }
         }
         const tLocalVal = tVal - (levelOffset - ownLevelOffset);
-        const isSkip = (f < sysSubsonicHz * 0.96) || (dipFlag[near30] && Math.abs(Math.log2(f / HELIX_30[near30])) < 0.14) || ((tLocalVal - mVal) > dipGuard + 2.0);
+        const isBrickwall = f >= 12500 && (tLocalVal - mVal) > 3.0;
+        const isSkip = (f < sysSubsonicHz * 0.96) || isBrickwall || (dipFlag[near30] && Math.abs(Math.log2(f / HELIX_30[near30])) < 0.14) || ((tLocalVal - mVal) > dipGuard + 2.0);
         optSkip.push(isSkip);
-        const bwW = (f >= 63 && f <= 315) ? 1.15 : 1.0;
+        const bwW = (f >= 500 && f <= 2500) ? 1.30 : ((f >= 63 && f <= 315) ? 1.15 : 1.0);
         optW.push(isSkip ? 0 : 0.25 * bwW);
       }
-      // 5b. Mid/High 1/3-oct points (>504Hz: 630..20000Hz)
-      for(let i = 0; i < 30; i++){
-        const f = HELIX_30[i];
-        if(f <= 504) continue;
-        if(!activeIdx.includes(i)) continue;
-        optFreqs.push(f); optMeas.push(workMeas[i]); optTgt.push(targetShifted[i]);
-        const isSkip = !!(dipFlag[i] || guardFlags[i]);
-        optSkip.push(isSkip);
-        optW.push(isSkip ? 0 : weights30[i]);
+      // 5b. Fallback 1/3-oct points above hrLimitHz (only if legacy 53-band HR data was loaded)
+      if(!hasFullHr){
+        for(let i = 0; i < 30; i++){
+          const f = HELIX_30[i];
+          if(f <= hrLimitHz) continue;
+          if(!activeIdx.includes(i)) continue;
+          optFreqs.push(f); optMeas.push(workMeas[i]); optTgt.push(targetShifted[i]);
+          const isSkip = !!(dipFlag[i] || guardFlags[i]);
+          optSkip.push(isSkip);
+          optW.push(isSkip ? 0 : weights30[i]);
+        }
       }
     } else {
       for(let k = 0; k < activeIdx.length; k++){
@@ -3418,8 +3448,8 @@ canvas.phase-canvas{
     }
 
     const useBroadQ = (isEqAbsorbMode || Math.abs(stage1ClampResidDb) >= 1.0) && Math.abs(absorbOffsetDb) >= 1.0;
-    const qCandidates = useBroadQ ? [0.7, 0.9, 1.2, 1.5, 2.0, 2.5, 3.5] : [1.2, 1.5, 2.0, 2.5, 3.5];
-    const shelfQCands = [0.6, 0.7, 0.9];
+    const qCandidates = useBroadQ ? [0.4, 0.7, 1.0, 1.5, 2.0, 3.0, 4.5, 6.5] : [0.7, 1.0, 1.5, 2.0, 3.0, 4.5, 6.5];
+    const shelfQCands = [0.7];
     const maxFilters = state.maxPeqCount || 6;
     const peqFilters = [];
     let optPred = optMeas.slice();
@@ -3508,7 +3538,7 @@ canvas.phase-canvas{
             bestScore = score;
             bestCand = {
               type: 'peak', freq: f0, q, gain: gQ,
-              isHrPrecise: useHrGrid && f0 <= 520,
+              isHrPrecise: useHrGrid && f0 <= 16000,
               isBroadLevel: useBroadQ && q <= 0.95,
               punchCapped: bnd.pProt && gOpt < bnd.minC - 0.25,
               symCapped: bnd.cCon && (gOpt < bnd.minC - 0.25 || gOpt > bnd.maxB + 0.25)
@@ -3537,8 +3567,8 @@ canvas.phase-canvas{
         fLoBound: Math.max(sysSubsonicHz * 0.96, band.hpf * 0.96),
         fHiBound: Math.min(10500, band.lpf * 1.04),
         lsRange, hsRange,
-        qMin: useBroadQ ? 0.6 : 1.0,
-        qMax: 3.8,
+        qMin: 0.4,
+        qMax: 10.0,
         useHrGrid,
         useBroadQ,
         xoCheckFreqs: xoChecks,
@@ -3569,11 +3599,11 @@ canvas.phase-canvas{
           let bestC = calcOptRmse(optTgt.map((t, j) => t - optPred[j]));
 
           const fCands = [bestF];
-          if(!isShelf && useHrGrid && bestF <= 520){
+          if(!isShelf && useHrGrid && bestF <= 16000){
             const span = Math.max(2, Math.round(bestF * 0.05));
-            const step = bestF < 150 ? 1 : (bestF < 300 ? 2 : 3);
+            const step = bestF < 150 ? 1 : (bestF < 300 ? 2 : (bestF < 1000 ? 5 : 10));
             const loF = Math.max(Math.round(Math.max(25, band.hpf * 0.96)), Math.round(bestF) - span);
-            const hiF = Math.min(Math.round(Math.min(520, band.lpf * 1.04)), Math.round(bestF) + span);
+            const hiF = Math.min(Math.round(Math.min(16000, band.lpf * 1.04)), Math.round(bestF) + span);
             for(let fc = loF; fc <= hiF; fc += step){
               if(fc !== bestF && !peqFilters.some((o, oi) => oi !== fi && (o.type||'peak') === 'peak' && Math.abs(Math.log2(fc / o.freq)) < 0.30)){
                 fCands.push(fc);
@@ -3583,10 +3613,9 @@ canvas.phase-canvas{
 
           const qCands = [];
           if(isShelf){
-            for(let qv = 0.5; qv <= 1.01; qv += 0.1) qCands.push(Math.round(qv * 10) / 10);
+            qCands.push(0.7);
           } else {
-            const qMinRef = useBroadQ ? 0.6 : 1.0;
-            for(let qv = Math.max(qMinRef, bestQ - 0.6); qv <= Math.min(3.8, bestQ + 0.61); qv += 0.2){
+            for(let qv = Math.max(0.4, bestQ - 0.8); qv <= Math.min(10.0, bestQ + 0.81); qv += 0.1){
               qCands.push(Math.round(qv * 10) / 10);
             }
           }
@@ -3748,7 +3777,10 @@ canvas.phase-canvas{
 
   function getPhaseScanStepsForSlot(slotDef){
     if(!slotDef) return { isAngleMode: false, steps: [] };
-    if(slotDef.a === 'SUB'){
+    // 올란도 3-Way: WF/MID 크로스오버 페어도 360도 각도 스캔 허용
+    // 45도 간격 8스텝 / 22.5도 간격 16스텝
+    const isLowXoAnglePair = ['D_WFL_MIDL', 'D_WFR_MIDR'].includes(slotDef.id);
+    if(slotDef.a === 'SUB' || isLowXoAnglePair){
       const stepDeg = state.phaseScanFine ? 22.5 : 45;
       const steps = [];
       for(let d = 0; d < 360; d += stepDeg){
@@ -4338,6 +4370,9 @@ canvas.phase-canvas{
       ctx.fillStyle = '#7c8ea8'; ctx.textAlign = 'center'; ctx.fillText(fmtFreq(HELIX_30[i]), x, h - 8);
     });
 
+    const logMin = Math.log2(25), logSpan = Math.log2(20000) - logMin;
+    const xOfFreq = (f) => padL + ((Math.log2(Math.max(25, Math.min(20000, f))) - logMin) / logSpan) * pw;
+
     function drawCurve(arr, color, width, dash){
       if(!arr) return;
       ctx.save(); ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
@@ -4349,6 +4384,34 @@ canvas.phase-canvas{
         if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke(); ctx.restore();
+    }
+
+    function drawHrCurve(hrArr, color, width, dash, fillAlpha){
+      if(!hrArr || hrArr.length !== HR_FREQS.length) return;
+      ctx.save(); ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
+      ctx.strokeStyle = color; ctx.lineWidth = width;
+      if(dash) ctx.setLineDash(dash);
+      ctx.beginPath();
+      let started = false;
+      for(let i = 0; i < HR_FREQS.length; i++){
+        const val = hrArr[i];
+        if(!isFinite(val) || val <= -108) continue;
+        const x = xOfFreq(HR_FREQS[i]), y = yOfDb(val);
+        if(!started){ ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      if(started){
+        ctx.stroke();
+        if(fillAlpha && fillAlpha > 0){
+          ctx.lineTo(xOfFreq(HR_FREQS[HR_FREQS.length - 1]), padT + ph);
+          ctx.lineTo(xOfFreq(HR_FREQS[0]), padT + ph);
+          ctx.closePath();
+          ctx.fillStyle = color.startsWith('#')
+            ? `rgba(56,189,248,${fillAlpha})`
+            : color.replace(/[\d.]+\)$/, `${fillAlpha})`);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
     }
 
     if(isMulti){
@@ -4398,14 +4461,30 @@ canvas.phase-canvas{
         const activePred = state.eqTab === 'fine' ? currentEqResult.finePred : currentEqResult.peqPred;
         drawCurve(currentEqResult.targetShifted, '#a855f7', 1.8, [6, 4]);
         drawCurve(activePred,                    '#facc15', 2.0, [3, 3]);
-        drawCurve(currentEqResult.meas,          '#22c55e', 2.4, null);
+        const rawHrSlot = state.hrMeasurements[slotDef.id];
+        if(rawHrSlot && rawHrSlot.length === HR_FREQS.length){
+          const calHrSlot = applyCalToFreqArray(rawHrSlot, HR_FREQS);
+          drawHrCurve(calHrSlot, '#22c55e', 2.2, null, 0);
+        } else {
+          drawCurve(currentEqResult.meas, '#22c55e', 2.4, null);
+        }
       } else {
         drawCurve(getAcousticTargetValsForSlot(slotDef.id).map(v => v + centerDb), '#a855f7', 1.5, [6, 4]);
       }
 
       if(isMicRunning || isSimRunning){
-        const calDisp = applyCalToBands(displayLiveDb).map(v => v + state.trimDb);
-        drawCurve(calDisp, 'rgba(56,189,248,0.9)', 1.8, null);
+        const hasValidHr = hrBinRanges.length === HR_FREQS.length || isSimRunning;
+        if(hasValidHr){
+          const calHrLive = applyCalToFreqArray(displayLiveHrDb, HR_FREQS).map(v => v + state.trimDb);
+          const calHrPeak = applyCalToFreqArray(rtaPeakHoldHrDb, HR_FREQS).map(v => v + state.trimDb);
+          drawHrCurve(calHrPeak, 'rgba(244,63,94,0.78)', 1.2, [3, 3], 0);
+          drawHrCurve(calHrLive, 'rgba(56,189,248,0.95)', 1.7, null, 0.08);
+        } else {
+          const calDisp = applyCalToBands(displayLiveDb).map(v => v + state.trimDb);
+          const calPeak30 = applyCalToBands(rtaPeakHold30Db).map(v => v + state.trimDb);
+          drawCurve(calPeak30, 'rgba(244,63,94,0.78)', 1.2, [3, 3]);
+          drawCurve(calDisp, 'rgba(56,189,248,0.9)', 1.8, null);
+        }
       }
     }
   }
@@ -6143,7 +6222,7 @@ canvas.phase-canvas{
     if(!res){ showToast('복사할 측정 데이터가 없습니다.'); return; }
 
     const lines = [
-      `[AudioStter RTA — 올란도 3-Way PhaseScan v1.8.2 리포트]`,
+      `[AudioStter RTA — 올란도 3-Way PhaseScan v1.9 리포트]`,
       `프리셋: ${PRESETS[state.presetKey].name} | 슬롯: ${slotDef.label}`,
       `타겟 커브: ${tObj.name} (틸트: ${state.warmthTilt}) | 보정: ${state.calFileName || '미적용'} (${state.calPolarity})`,
       `정밀 옵션: LM비선형(${state.lmOptMode?'ON':'OFF'}) · Shelf(${state.shelfMode?'ON':'OFF'}) · LR24타겟(${state.lr24Target?'ON':'OFF'}) · 1Hz정밀PEQ(${state.hrPeqMode?'ON':'OFF'}) · 차량대칭(${state.cabinGuard?'ON':'OFF'}) · 펀치(${state.punchGuard?'ON':'OFF'})`,
@@ -6515,6 +6594,13 @@ canvas.phase-canvas{
       renderGraphAllPanel(); drawRtaCanvas(); saveState();
     });
 
+    if($('btnPeakReset')){
+      $('btnPeakReset').addEventListener('click', () => {
+        resetRtaPeakHold();
+        drawRtaCanvas();
+        showToast('실시간 Peak Hold 라인 초기화 완료');
+      });
+    }
     $('btnRtaSmooth').addEventListener('click', () => {
       state.smoothIdx = (state.smoothIdx + 1) % SMOOTH_MODES.length;
       $('btnRtaSmooth').textContent = SMOOTH_MODES[state.smoothIdx].label;
